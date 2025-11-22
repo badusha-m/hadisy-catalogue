@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<!-- Prevent zooming so the two-column mobile layout stays fixed across devices -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>Hadisy</title>
+<meta name="description" content="Hadisy - for your special ones!">
+
+  <!-- Open Graph / Social Media Thumbnail -->
+  <meta property="og:title" content="Hadisy - For Your Special Ones...">
+  <meta property="og:description" content="Personalized Gifts Platform">
+  <meta property="og:image" content="https://hadisy.com/HADISY-LOGO-PNG.png">
+  <meta property="og:url" content="https://www.hadisy.com">
+  <meta property="og:type" content="website">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#0f1115;
+    --muted:#9aa4b2;
+    --accent:#c6a34f; /* premium gold */
+    --glass: rgba(255,255,255,0.04);
+    --card-radius:18px;
+    --touch:48px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:
+      radial-gradient(800px 400px at 10% 10%, rgba(198,163,79,0.06), transparent 8%),
+      radial-gradient(700px 400px at 90% 90%, rgba(102,106,255,0.03), transparent 10%),
+      var(--bg);
+    color:#e6eef8;
+    -webkit-font-smoothing:antialiased;
+    padding:20px;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .wrap{ max-width:1200px; margin:0 auto; position:relative; }
+
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:18px;
+  }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .logo-img{
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    padding:0.5px;
+    display:grid;
+    place-items:center;
+    background:transparent;
+    border:3px solid rgba(198,163,79,0.95); /* premium gold ring */
+    box-shadow: 0 8px 22px rgba(2,6,12,0.55), 0 4px 12px rgba(198,163,79,0.06);
+    position:relative;
+    overflow:hidden;
+    flex:0 0 auto;
+  }
+
+  .logo-img img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block;
+    border-radius:50%;
+    -webkit-user-drag:none;
+  }
+
+  h1{ font-family: "Playfair Display", serif; font-size:18px; margin:0; }
+  p.sub{
+    margin:0;
+    color:var(--accent);   /* same premium gold */
+    font-size:13px;
+    font-weight:400;
+  }
+
+  .controls{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+
+  /* Filters: horizontal scroll friendly */
+  .filters{
+    background:var(--glass);
+    padding:6px;
+    border-radius:16px;
+    display:block;                 /* use inline-level scrolling container */
+    box-shadow: 0 6px 18px rgba(2,6,12,0.55);
+    border:1px solid rgba(255,255,255,0.03);
+    overflow-x:auto;
+    overflow-y:hidden;
+    -webkit-overflow-scrolling:touch; /* smooth scrolling on iOS */
+    white-space:nowrap;             /* keep buttons in one line so they scroll horizontally */
+    -ms-overflow-style: none;       /* hide scrollbar in IE/Edge */
+    scrollbar-width: none;          /* hide scrollbar in Firefox */
+    touch-action: pan-x;            /* horizontal pan for better UX */
+  }
+  .filters::-webkit-scrollbar{ display:none; }
+
+  .filters button{
+    display:inline-block;           /* inline blocks play nicely with white-space:nowrap */
+    background:transparent;
+    color:var(--muted);
+    border:0;
+    padding:10px 14px;
+    min-width:86px;
+    margin:0 6px;                   /* small separation between pills */
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:700;
+    font-size:13px;
+    transition: all .18s cubic-bezier(.2,.9,.3,1);
+    vertical-align:middle;
+    -webkit-tap-highlight-color: rgba(0,0,0,0); /* remove tap highlight */
+    box-shadow:none;
+  }
+  .filters button:focus{ outline:2px solid rgba(198,163,79,0.14); outline-offset:3px }
+  .filters button.active{
+    background: linear-gradient(90deg, rgba(198,163,79,0.12), rgba(198,163,79,0.06));
+    color:var(--accent);
+    transform:translateY(-3px);
+    box-shadow: 0 8px 28px rgba(198,163,79,0.06);
+  }
+
+  .cta{ display:flex; gap:8px; align-items:center; }
+  .btn{
+    background:linear-gradient(90deg,#111317,#151718);
+    border:1px solid rgba(255,255,255,0.04);
+    padding:9px 12px;
+    border-radius:12px;
+    font-weight:700;
+    font-size:13px;
+    cursor:pointer;
+    color:#fff;
+    box-shadow: 0 8px 30px rgba(2,6,12,0.6);
+    height:var(--touch);
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+  }
+  .btn.primary{
+    background:linear-gradient(90deg, rgba(198,163,79,0.14), rgba(198,163,79,0.06));
+    color:var(--accent);
+    border:1px solid rgba(198,163,79,0.12);
+  }
+
+  /* Grid: responsive - desktop/tablet */
+  .grid{
+    margin-top:14px;
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:14px;
+    align-items:start;
+  }
+  @media (max-width:1000px){ .grid{ grid-template-columns: repeat(2,1fr) } }
+
+  /* Mobile: 2 columns on most phones, 1 column on very narrow devices */
+  @media (max-width:640px){
+    header{ flex-direction:column; align-items:flex-start; gap:10px; }
+    .grid{
+      grid-template-columns: repeat(2, minmax(0, 1fr)); /* two cards per row on mobile */
+      gap:10px;                                /* slightly smaller gap for mobile */
+    }
+  }
+
+  /* Extra-small phones — if the viewport is very narrow, switch to single column */
+  @media (max-width:360px){
+    .grid{
+      grid-template-columns: 1fr; /* single column for very narrow screens */
+      gap:10px;
+    }
+  }
+
+  /* === Make product cards uniform height on mobile ===
+   Paste this after your existing mobile @media rules (or replace the block).
+   Tweak --mobile-card-height and image percent as needed. */
+@media (max-width:640px){
+  :root{
+    --mobile-card-height: 360px; /* overall card height on mobile — change if needed */
+    --mobile-image-pct: 62%;     /* portion of card height used by the image area */
+  }
+
+  /* Force consistent card height and layout */
+  .grid .card{
+    height: var(--mobile-card-height);
+    min-height: var(--mobile-card-height);
+    max-height: var(--mobile-card-height);
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    gap:8px;
+    padding:10px; /* smaller padding for mobile */
+  }
+
+  /* Make the image-wrap a fixed portion of the card (no flexible growth) */
+  .card .image-wrap{
+    aspect-ratio: unset;          /* disable portrait-ratio so we can use explicit height */
+    height: var(--mobile-image-pct);
+    flex: 0 0 var(--mobile-image-pct);
+    border-radius: 10px;
+  }
+  .card .image-wrap img{
+    width:100%;
+    height:100%;
+    object-fit:cover;            /* ensure image fills area consistently */
+  }
+
+  /* Meta area occupies the remaining fixed space */
+  .meta{
+    flex: 1 1 auto;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:6px;
+    margin-top:6px;
+  }
+
+  /* Clamp title to two lines so titles don't push card size */
+  .title{
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    line-height:1.15;
+  }
+
+  /* Sub text: limit lines and slightly smaller font */
+  .subt{
+    font-size:12px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    color: var(--muted);
+  }
+
+  /* Thicker tag alignment so layout stays neat */
+  .tag{ align-self:flex-end; }
+
+  /* Extra small phones: increase card height a bit for breathing room */
+  @media (max-width:360px){
+    :root{ --mobile-card-height: 400px; --mobile-image-pct: 60%; }
+  }
+}
+
+
+  /* ensure cards can shrink inside grid cells (fixes Android one-column bug) */
+  .card { min-width: 0; }
+
+  /* Card */
+  .card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius: var(--card-radius);
+    padding:12px;
+    border:1px solid rgba(255,255,255,0.03);
+    overflow:hidden;
+    position:relative;
+    transition: transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s, opacity .28s ease;
+    transform-origin:center;
+    cursor:pointer;
+    min-height:auto;
+    display:flex;
+    flex-direction:column;
+    -webkit-touch-callout: none;
+    -webkit-user-select:none;
+  }
+  .card.hidden { opacity:0; transform:translateY(6px) scale(.995); pointer-events:none; height:0; padding:0; margin:0; overflow:hidden; }
+
+  .card:hover{ transform:translateY(-6px) scale(1.01); box-shadow: 0 18px 50px rgba(2,6,12,0.7), 0 6px 18px rgba(198,163,79,0.04); }
+
+  /* Portrait image area — use aspect-ratio to force portrait images */
+  .image-wrap{
+    border-radius:12px;
+    overflow:hidden;
+    position:relative;
+    aspect-ratio: 3 / 4;      /* forces portrait ratio */
+    width:100%;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.0));
+    box-shadow: inset 0 -10px 40px rgba(0,0,0,0.35);
+    flex:0 0 auto;
+  }
+  .image-wrap img{
+    width:100%;
+    height:100%;
+    object-fit:cover;         /* fills portrait box without distortion */
+    display:block;
+    transform-origin:center;
+    transition: transform .8s cubic-bezier(.2,.9,.3,1);
+    pointer-events:none;
+    -webkit-user-drag:none;
+  }
+  .card:hover .image-wrap img{ transform: scale(1.05) rotate(-0.4deg); }
+
+  .meta{ display:flex; align-items:flex-start; justify-content:space-between; margin-top:12px; gap:10px; flex:1 1 auto; }
+  .title{ font-weight:800; font-size:15px; letter-spacing:0.1px; color:#fff }
+  .subt{ color:var(--muted); font-size:13px; margin-top:6px }
+
+  .tag{
+    background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:10px;
+    padding:6px 8px;
+    font-size:12px;
+    color:var(--muted);
+    border:1px solid rgba(255,255,255,0.02);
+    font-weight:700;
+    white-space:nowrap;
+  }
+
+  /* Mobile: stack meta so tag doesn't hide title */
+  @media (max-width:640px){
+    .meta{ display:flex; flex-direction:column; gap:8px; }
+    .meta .tag{ align-self:flex-start; position:static; box-shadow:none; }
+    .image-wrap{ margin-bottom:6px; }
+  }
+
+  /* Show animation helper when items appear */
+  .card.show-in {
+    animation: showIn .36s cubic-bezier(.2,.9,.3,1);
+  }
+  @keyframes showIn {
+    from { opacity:0; transform: translateY(10px) scale(.995) }
+    to   { opacity:1; transform: translateY(0) scale(1) }
+  }
+
+  /* Footer — richer layout */
+  footer{ margin-top:18px; color:var(--muted); font-size:13px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  .footer-grid{
+    display:flex;
+    justify-content:space-between;
+    gap:18px;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    padding-top:10px;
+    border-top:1px solid rgba(255,255,255,0.03);
+    margin-top:18px;
+  }
+  .footer-left, .footer-right{
+    min-width:220px;
+    max-width:620px;
+  }
+  .footer-left strong, .footer-right strong{ color: #fff; display:block; margin-bottom:6px; font-weight:800; }
+  .footer-contact a{ color:var(--accent); text-decoration:none; font-weight:700; }
+  .footer-contact a:hover{ text-decoration:underline; }
+
+  .footer-meta{ color:var(--muted); font-size:13px; margin-top:8px; line-height:1.45; }
+  .footer-social{ display:flex; gap:10px; margin-top:10px; align-items:center; }
+  .footer-social a{ background:rgba(255,255,255,0.03); padding:8px 10px; border-radius:10px; color:var(--muted); font-weight:700; text-decoration:none; border:1px solid rgba(255,255,255,0.02); }
+  .footer-small{ color:var(--muted); font-size:12px; margin-top:8px; }
+  .footer-small a {
+    color: var(--accent);       /* premium gold */
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .footer-small a:hover {
+    opacity: 0.85;
+  }
+
+  /* Responsive tweak */
+  @media (max-width:640px){
+    .footer-grid{ flex-direction:column; gap:10px; }
+  }
+
+  /* Product detail overlay (full-screen panel) */
+  .detail-panel{
+    position:fixed;
+    inset:0;
+    display:none;
+    z-index:90;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(180deg, rgba(2,4,6,0.6), rgba(2,4,6,0.95));
+    padding:10px;
+  }
+  .detail-panel.open{ display:flex; }
+  .detail-card{
+    width:min(1100px,98%);
+    max-height:92vh;
+    background:linear-gradient(180deg,#0b0c0e,#0f1113);
+    border-radius:16px;
+    padding:16px;
+    display:grid;
+    grid-template-columns: 1fr 360px;
+    gap:14px;
+    border:1px solid rgba(255,255,255,0.03);
+    position:relative;
+  }
+  @media (max-width:980px){
+    .detail-card{ grid-template-columns: 1fr; padding:12px; gap:8px; max-height:100vh; height:100vh; border-radius:12px; }
+  }
+
+  /* Carousel */
+  .carousel{
+    position:relative;
+    background:transparent;
+    border-radius:12px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    align-items:center;
+    justify-content:center;
+  }
+  .carousel .frame{
+    width:100%;
+    height:60vh;
+    max-height:640px;
+    border-radius:12px;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  }
+  @media (max-width:980px){ .carousel .frame{ height:44vh } }
+
+  .carousel img{
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+    display:block;
+    user-select:none;
+    -webkit-user-drag:none;
+  }
+
+  .nav-arrows{
+    position:absolute;
+    left:8px;
+    right:8px;
+    top:50%;
+    transform:translateY(-50%);
+    display:flex;
+    justify-content:space-between;
+    pointer-events:none;
+  }
+  .nav-arrows button{
+    pointer-events:auto;
+    background:linear-gradient(180deg, rgba(0,0,0,0.3), rgba(0,0,0,0.5));
+    border:1px solid rgba(255,255,255,0.04);
+    color:#fff;
+    padding:10px 12px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:800;
+    backdrop-filter: blur(6px);
+  }
+
+  .thumbs{
+    display:flex;
+    gap:8px;
+    align-items:center;
+    overflow:auto;
+    padding-bottom:6px;
+    width:100%;
+  }
+  .thumbs img{
+    width:72px;
+    height:72px;
+    object-fit:cover;
+    border-radius:10px;
+    cursor:pointer;
+    border:2px solid transparent;
+    flex:0 0 auto;
+  }
+  @media (max-width:980px){ .thumbs img{ width:62px; height:62px } }
+  .thumbs img.active{ border-color: rgba(198,163,79,0.9); transform:translateY(-3px); box-shadow: 0 10px 24px rgba(198,163,79,0.06); }
+
+  .detail-meta{
+    color:#e6eef8;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .detail-meta .title{ font-size:20px; font-weight:800; }
+  .detail-meta .category{ display:inline-block; padding:6px 10px; border-radius:999px; background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); color:var(--muted); font-weight:800; font-size:13px; border:1px solid rgba(255,255,255,0.02); }
+
+  .detail-meta .desc{ color:var(--muted); line-height:1.5; font-size:14px; white-space:pre-wrap; overflow:auto; max-height:40vh; padding-right:6px; }
+
+  .detail-meta .actions{ display:flex; gap:10px; margin-top:auto; }
+  .detail-meta .btn{ padding:10px 14px; border-radius:10px; font-weight:700; height:44px; }
+
+  .close-detail{ position:absolute; top:10px; right:12px; background:transparent; border:0; color:var(--muted); font-size:18px; cursor:pointer; font-weight:800; z-index:120; }
+
+  /* Mobile sticky contact bar (shows only when detail open and small screens) */
+  .mobile-contact {
+    display:none;
+  }
+  @media (max-width:980px){
+    .detail-meta .desc{ max-height:32vh }
+    .mobile-contact{
+      display:flex;
+      position:fixed;
+      left:0;
+      right:0;
+      bottom:0;
+      z-index:120;
+      gap:8px;
+      padding:10px;
+      background:linear-gradient(180deg, rgba(10,12,14,0.95), rgba(6,8,10,0.98));
+      border-top:1px solid rgba(255,255,255,0.03);
+      justify-content:center;
+      align-items:center;
+    }
+    .mobile-contact .btn{
+      flex:1 1 auto;
+      padding:12px;
+      font-size:16px;
+      border-radius:10px;
+      height:48px;
+    }
+  }
+
+  /* small helper */
+  .muted{ color:var(--muted) }
+</style>
+</head>
+<body>
+  <div class="wrap" id="app">
+    <header>
+      <div class="brand">
+        <div class="logo-img" aria-hidden>
+          <!-- Rounded logo image — replace with your file at HADISY-LOGO-PNG.png -->
+          <img src="HADISY-LOGO-BW-PNG.png" alt="Hadisy logo">
+        </div>
+        <div>
+          <p class="sub">for your special ones!</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <nav class="filters" aria-label="Categories">
+          <button class="active" data-filter="all">All</button>
+          <button data-filter="photo-frames">Photo Frames</button>
+          <button data-filter="handcrafts">Handcrafts</button>
+          <button data-filter="caricatures">Caricatures</button>
+          <button data-filter="mugs">Mugs</button>
+          <button data-filter="bottles">Bottles</button>
+          <button data-filter="t-shirt">T-Shirt</button>
+          <button data-filter="others">Others</button>
+        </nav>
+
+        <div class="cta">
+          <button class="btn" id="whatsappBtn" title="WhatsApp">WhatsApp</button>
+          <button class="btn primary" id="instagramBtn" title="Open Instagram">Order on Instagram</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div id="grid" class="grid" aria-live="polite" role="list"></div>
+    </main>
+
+    <footer aria-label="Site footer">
+      <div class="footer-grid">
+        <div class="footer-left">
+          <div><strong>Hadisy</strong></div>
+
+          <address class="footer-contact" aria-label="Hadisy office address">
+            <div>Office: Tower 2, 2nd Floor, HiLITE Business Park, Kozhikode, Kerala 673014</div>
+            <div>Phone: <a href="tel:+919995165265">+91 9995 165 265</a></div>
+            <div>Email: <a href="mailto:support@hadisy.com">support@hadisy.com</a></div>
+          </address>
+
+          <div class="footer-small">Prefer ordering on Instagram? <strong><a href="https://instagram.com/hadisydotcom" target="_blank" rel="noopener noreferrer">@hadisydotcom</a></strong></div>
+        </div>
+
+        <div class="footer-right">
+          <div><strong>Enquiries & Support</strong></div>
+
+          <div class="footer-meta">
+            For bulk / corporate orders, custom engraving or manufacturing inquiries, please contact us via WhatsApp or email. Typical response time 1 business day.
+          </div>
+
+          <div class="footer-social" aria-hidden="false" role="navigation" aria-label="social links">
+            <a href="https://instagram.com/hadisydotcom" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://wa.me/919995165265" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="mailto:support@hadisy.com">Email</a>
+          </div>
+
+          <div class="footer-small" style="margin-top:12px">Kozhikode • Kerala • India</div>
+          <div class="footer-small">© <span id="year"></span> Hadisy</div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      // simple year insert (place after footer)
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </div>
+
+  <!-- Product Detail Panel (Single-page view) -->
+  <div id="detailPanel" class="detail-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-card" role="document">
+      <button class="close-detail" id="closeDetail" aria-label="Close detail">✕</button>
+
+      <section class="carousel" id="carousel">
+        <div class="frame" id="carouselFrame" aria-live="polite">
+          <img id="carouselImg" src="" alt="Product image">
+        </div>
+        <div class="nav-arrows" aria-hidden>
+          <button id="prevBtn" aria-label="Previous image">‹</button>
+          <button id="nextBtn" aria-label="Next image">›</button>
+        </div>
+        <div class="thumbs" id="thumbs" aria-label="Image thumbnails"></div>
+      </section>
+
+      <aside class="detail-meta" id="detailMeta">
+        <div>
+          <div class="category" id="detailCategory"></div>
+          <div class="title" id="detailTitle"></div>
+        </div>
+        <div class="desc muted" id="detailDesc"></div>
+
+        <div class="actions">
+          <button class="btn" id="contactBtn">Contact on Instagram</button>
+          <button class="btn" id="whBtn">WhatsApp</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- mobile sticky contact -->
+  <div id="mobileContact" class="mobile-contact" aria-hidden="true">
+    <button id="mobileWhats" class="btn primary">WhatsApp</button>
+    <button id="mobileInsta" class="btn">Instagram</button>
+  </div>
+
+<script>
+/* ------------------------
+   PRODUCTS DATA
+   Edit image URLs / descriptions here.
+   category values must match filter data-filter keys (hyphenated)
+   ------------------------ */
+const PRODUCTS = [
+  { id:1, category:'mugs', title:'Custom Printed Coffee Mug', subtitle:'',
+    images:[
+      'products/mg-001-a.jpg',
+      'products/mg-001-b.jpg',
+      'products/mg-001-c.jpg',
+      'products/mg-001-d.jpg'
+    ],
+    description: 'A standard white ceramic coffee mug with a photograph printed directly onto its exterior surface.' },
+
+  { id:2, category:'handcrafts', title:'Handmade Coiled Jute Wall Art with Leaf', subtitle:'',
+    images:[
+      'products/hc-001-a.jpg',
+      'products/hc-001-b.jpg',
+      'products/hc-001-c.jpg',
+      'products/hc-001-d.jpg',
+    ], description:'A handmade, circular piece of decorative wall art created by coiling colored rope or yarn in segments of red, brown, and yellow. It features a central design of green painted leaves or a branch.' },
+
+  { id:3, category:'photo-frames', title:'Wood Grain Rectangular Photo Frame ', subtitle:'',
+    images:[
+      'products/pf-003-a.jpg',
+      'products/pf-003-b.jpg',
+      'products/pf-003-c.jpg',
+      'products/pf-003-d.jpg',
+      'products/pf-003-e.jpg'
+    ],
+    description: 'A classic, simple rectangular photo frame with a light, natural wood grain finish, designed for tabletop display (or wall hanging) of a single portrait-oriented photograph.' },
+
+  { id:4, category:'photo-frames', title:'Round Hanging Picture Frame', subtitle:'',
+    images:[
+      'products/pf-002-a.jpg',
+      'products/pf-002-b.jpg',
+      'products/pf-002-c.jpg',
+      'products/pf-002-d.jpg'
+    ],
+    description: 'A round, wall-hanging photo display made from wooden planks, featuring a printed family image surrounded by a colorful floral border. It hangs from a hook using a braided rope.' },
+
+  { id:5, category:'handcrafts', title:'Circular Geometric Mirror Wall Decor', subtitle:'',
+    images:[
+      'products/hc-002-a.jpg',
+      'products/hc-002-b.jpg',
+      'products/hc-002-c.jpg',
+      'products/hc-002-d.jpg',
+    ], description:'A round, decorative wall hanging featuring a light blue/lavender base with a detailed geometric and patterned design, accented by numerous small, circular mirror pieces. It is displayed as a statement wall accent.' },
+
+  { id:6, category:'photo-frames', title:'Rotating Desk Photo Frame', subtitle:'',
+    images:[
+      'products/pf-001-a.jpg',
+      'products/pf-001-b.jpg',
+      'products/pf-001-c.jpg',
+      'products/pf-001-d.jpg'
+    ],
+    description: 'A stylish desktop photo frame with a rectangular design that pivots on a dark, stable base. It features gold-tone accents in the corners and is designed to display a single portrait-oriented photo.' },
+
+  { id:7, category:'photo-frames', title:'Hanging Swing Photo Frame ', subtitle:'',
+    images:[
+      'products/pf-004-a.jpg',
+      'products/pf-004-b.jpg',
+      'products/pf-004-c.jpg',
+      'products/pf-004-d.jpg'
+    ],
+    description: 'A novelty desk photo frame featuring a large, thick black outer frame mounted on a light wood base. Inside the frame, a smaller picture of a couple is suspended from the top by ropes with floral accents, giving the illusion of them sitting on a miniature swing.' },
+
+  { id:8, category:'photo-frames', title:'Devotional Photo Frame with Candle Base', subtitle:'',
+    images:[
+      'products/pf-005-a.jpg',
+      'products/pf-005-b.jpg',
+      'products/pf-005-c.jpg',
+      'products/pf-005-d.jpg'
+    ],
+    description: 'A Simple, Devotional Photo Frame and a flat base with a dedicated space for a single light candle. It is often used as a small, personal altar or decorative accent.' },
+
+  { id:9, category:'others', title:'Personalized Photo Water Bottle', subtitle:'',
+    images:[
+      'products/oth-001-a.jpg',
+      'products/oth-001-b.jpg',
+      'products/oth-001-c.jpg',
+      'products/oth-001-d.jpg'
+    ],
+    description: 'A white cylindrical water bottle, featuring a custom, full-wrap print of a personal photograph or design.' },
+
+  { id:10, category:'caricatures', title:'Personalized Superman Caricature Standee', subtitle:'',
+    images:[
+      'products/cc-001-a.jpg',
+      'products/cc-001-b.jpg',
+    ],
+    description: 'A custom-made, desktop figure where the face of a child is printed onto the body of the superhero Superman. It is mounted on a small base and is a popular personalized gift item.' },
+];
+
+/* ------------------------
+   RENDER GRID (cards)
+   ------------------------ */
+const grid = document.getElementById('grid');
+
+function prettyCategoryLabel(key){
+  return String(key || '').replace(/-/g, ' ').split(' ').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join(' ');
+}
+
+function createCard(product){
+  const a = document.createElement('article');
+  a.className = 'card';
+  a.dataset.category = product.category;
+  a.dataset.id = product.id;
+  a.setAttribute('role','listitem');
+  a.innerHTML = `
+    <a class="image-wrap" href="#product-${product.id}">
+      <img loading="lazy" src="${product.images[0]}" alt="${escapeHTML(product.title)}">
+    </a>
+    <div class="meta">
+      <div>
+        <div class="title">${escapeHTML(product.title)}</div>
+        <div class="subt muted">${escapeHTML(product.subtitle)}</div>
+      </div>
+      <div class="tag">${escapeHTML(prettyCategoryLabel(product.category))}</div>
+    </div>
+  `;
+  // click handler opens detail
+  a.addEventListener('click', (e)=>{
+    e.preventDefault();
+    const id = Number(a.dataset.id);
+    openProductDetail(id, true);
+  });
+  return a;
+}
+
+function renderGrid(){
+  grid.innerHTML = '';
+  PRODUCTS.forEach((p, i)=>{
+    const card = createCard(p);
+    card.style.animationDelay = (i*0.02) + 's';
+    grid.appendChild(card);
+  });
+}
+renderGrid();
+
+/* ------------------------
+   FILTER
+   ------------------------ */
+const filterNav = document.querySelector('.filters');
+const filterButtons = Array.from(document.querySelectorAll('.filters button'));
+
+function normalize(str){ return String(str || '').toLowerCase().trim(); }
+function setActiveButton(btn){ filterButtons.forEach(b => b.classList.remove('active')); if(btn) btn.classList.add('active'); }
+
+function showCard(card){
+  card.style.display = '';
+  card.classList.remove('hidden');
+  card.classList.remove('show-in');
+  void card.offsetWidth;
+  card.classList.add('show-in');
+  setTimeout(()=> card.classList.remove('show-in'), 420);
+}
+function hideCard(card){
+  card.classList.add('hidden');
+  setTimeout(()=> { if(card.classList.contains('hidden')) card.style.display = 'none'; }, 260);
+}
+function applyFilter(filter){
+  const nf = normalize(filter);
+  if(nf === 'all'){
+    Array.from(document.querySelectorAll('.card')).forEach(showCard);
+    return;
+  }
+  Array.from(document.querySelectorAll('.card')).forEach(c => {
+    const cat = normalize(c.dataset.category);
+    if(cat === nf) showCard(c); else hideCard(c);
+  });
+}
+
+filterNav.addEventListener('click', (e)=>{
+  const btn = e.target.closest('button');
+  if(!btn) return;
+  const filter = btn.dataset.filter || 'all';
+  setActiveButton(btn);
+  applyFilter(filter);
+  // keep the active button visible in the horizontal scroll:
+  if(filterNav.scrollTo) {
+    const rect = btn.getBoundingClientRect(), parentRect = filterNav.getBoundingClientRect();
+    const offset = rect.left - parentRect.left - (parentRect.width/2) + (rect.width/2);
+    filterNav.scrollTo({ left: filterNav.scrollLeft + offset, behavior: 'smooth' });
+  }
+  if(window.innerWidth < 700) grid.scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+/* ------------------------
+   DETAIL PANEL logic (carousel, open/close, routing)
+   ------------------------ */
+const detailPanel = document.getElementById('detailPanel');
+const detailCategory = document.getElementById('detailCategory');
+const detailTitle = document.getElementById('detailTitle');
+const detailDesc = document.getElementById('detailDesc');
+const carouselImg = document.getElementById('carouselImg');
+const thumbs = document.getElementById('thumbs');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const closeDetail = document.getElementById('closeDetail');
+const contactBtn = document.getElementById('contactBtn');
+const whBtn = document.getElementById('whBtn');
+const mobileContact = document.getElementById('mobileContact');
+const mobileWhats = document.getElementById('mobileWhats');
+const mobileInsta = document.getElementById('mobileInsta');
+
+let currentProduct = null;
+let currentIndex = 0;
+
+function openProductDetail(id, pushState = false){
+  const product = PRODUCTS.find(p => p.id === Number(id));
+  if(!product) return;
+  currentProduct = product;
+  currentIndex = 0;
+  detailCategory.textContent = prettyCategoryLabel(product.category);
+  detailTitle.textContent = product.title;
+  detailDesc.textContent = product.description;
+  carouselImg.src = product.images[currentIndex];
+  renderThumbs(product.images);
+  detailPanel.classList.add('open');
+  detailPanel.setAttribute('aria-hidden','false');
+  // if mobile, show sticky contact
+  if(window.innerWidth < 980){
+    mobileContact.setAttribute('aria-hidden','false');
+    mobileContact.style.display = 'flex';
+  }
+  // update URL hash
+  if(pushState){
+    const hash = `product-${product.id}`;
+    history.pushState({ productId: product.id }, '', `#${hash}`);
+  }
+  // lock body scroll when detail open on mobile to avoid double-scrolling
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeProductDetail(pushHistory = true){
+  detailPanel.classList.remove('open');
+  detailPanel.setAttribute('aria-hidden','true');
+  currentProduct = null;
+  currentIndex = 0;
+  carouselImg.src = '';
+  thumbs.innerHTML = '';
+  mobileContact.setAttribute('aria-hidden','true');
+  mobileContact.style.display = 'none';
+  // history handling
+  if(pushHistory){
+    if(location.hash.startsWith('#product-')) history.back(); else location.hash = '';
+  }
+  // restore scroll
+  document.documentElement.style.overflow = '';
+  document.body.style.overflow = '';
+}
+
+function renderThumbs(images){
+  thumbs.innerHTML = '';
+  images.forEach((src, i) => {
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = `thumb-${i+1}`;
+    img.addEventListener('click', ()=> selectImage(i));
+    if(i === currentIndex) img.classList.add('active');
+    thumbs.appendChild(img);
+  });
+  requestAnimationFrame(()=> {
+    const active = thumbs.querySelector('img.active');
+    if(active) active.scrollIntoView({behavior:'smooth', inline:'center'});
+  });
+}
+
+function selectImage(i){
+  if(!currentProduct) return;
+  currentIndex = i;
+  carouselImg.src = currentProduct.images[currentIndex];
+  Array.from(thumbs.children).forEach((t, idx)=> t.classList.toggle('active', idx === currentIndex));
+}
+
+/* Swipe support for carousel (simple) */
+(function addSwipe(){
+  const frame = document.getElementById('carouselFrame');
+  let startX = 0, dist = 0, startTime = 0;
+  frame.addEventListener('touchstart', (e)=>{
+    startX = e.touches[0].clientX;
+    startTime = Date.now();
+  }, {passive:true});
+  frame.addEventListener('touchmove', (e)=>{
+    if(!startX) return;
+    const x = e.touches[0].clientX;
+    dist = x - startX;
+  }, {passive:true});
+  frame.addEventListener('touchend', (e)=>{
+    const elapsed = Date.now() - startTime;
+    if(Math.abs(dist) > 40 && elapsed < 600){
+      if(dist < 0) nextImage(); else prevImage();
+    }
+    startX = 0; dist = 0; startTime = 0;
+  });
+})();
+
+function prevImage(){
+  if(!currentProduct) return;
+  const len = currentProduct.images.length;
+  currentIndex = (currentIndex - 1 + len) % len;
+  selectImage(currentIndex);
+}
+function nextImage(){
+  if(!currentProduct) return;
+  const len = currentProduct.images.length;
+  currentIndex = (currentIndex + 1) % len;
+  selectImage(currentIndex);
+}
+
+prevBtn.addEventListener('click', (e)=>{ e.stopPropagation(); prevImage(); });
+nextBtn.addEventListener('click', (e)=>{ e.stopPropagation(); nextImage(); });
+
+closeDetail.addEventListener('click', ()=> closeProductDetail(true));
+detailPanel.addEventListener('click', (e)=>{ if(e.target === detailPanel) closeProductDetail(true); });
+document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeProductDetail(true); });
+
+/* CONTACT actions (pre-filled WhatsApp message with product) */
+const PHONE = '919995165265';
+
+function openWhatsAppWithMessage(product){
+  const text = encodeURIComponent(`Hi Hadisy 👋, I'm interested in your products. Could you share details about availability and customization?`);
+  const url = `https://wa.me/${PHONE}?text=${text}`;
+  window.open(url, '_blank');
+}
+function openInstagram(){
+  window.open('https://instagram.com/hadisydotcom', '_blank');
+}
+
+contactBtn.addEventListener('click', ()=> {
+  if(currentProduct) openInstagram();
+  else openInstagram();
+});
+whBtn.addEventListener('click', ()=> {
+  if(currentProduct) openWhatsAppWithMessage(currentProduct);
+  else openWhatsAppWithMessage({title: 'General enquiry', id: ''});
+});
+
+mobileWhats.addEventListener('click', ()=> { if(currentProduct) openWhatsAppWithMessage(currentProduct); else openWhatsAppWithMessage({title:'General enquiry', id:''}); });
+mobileInsta.addEventListener('click', ()=> openInstagram());
+
+/* CTA Buttons on main page */
+document.getElementById('whatsappBtn').addEventListener('click', ()=>{
+  // open general whatsapp without prefilled product
+  const text = encodeURIComponent(`Hi Hadisy 👋%0AI have a question about your products.`);
+  window.open(`https://wa.me/${PHONE}?text=${text}`, '_blank');
+});
+document.getElementById('instagramBtn').addEventListener('click', ()=> openInstagram());
+
+/* Support deep-linking: open if location.hash is product-{id} */
+function handleHash(){
+  const h = location.hash.replace('#','');
+  if(h.startsWith('product-')){
+    const id = Number(h.split('product-')[1]);
+    if(!isNaN(id)) openProductDetail(id, false);
+  } else {
+    if(detailPanel.classList.contains('open')) closeProductDetail(false);
+  }
+}
+window.addEventListener('popstate', handleHash);
+window.addEventListener('hashchange', handleHash);
+document.addEventListener('DOMContentLoaded', ()=> {
+  const allBtn = document.querySelector('.filters button[data-filter="all"]');
+  if(allBtn) setActiveButton(allBtn);
+  handleHash();
+});
+
+/* Helpers */
+function escapeHTML(str){ return String(str).replace(/[&<>"']/g, (m)=> ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+/* Prevent dragging images */
+document.addEventListener('dragstart', (e)=>{ if(e.target.tagName === 'IMG') e.preventDefault(); });
+
+/* Accessibility: focus trap when detail open (basic) */
+(function focusTrap(){
+  let lastFocused = null;
+  document.addEventListener('focusin', (e)=>{
+    if(detailPanel.classList.contains('open')) {
+      // when opened, ensure focus stays inside detail panel
+      const panel = detailPanel;
+      if(!panel.contains(e.target)) {
+        e.stopPropagation();
+        panel.querySelector('button, a, [tabindex]')?.focus();
+      }
+    }
+  });
+  // store last focused before opening
+  const origOpen = openProductDetail;
+  window.openProductDetail = function(id, push){ lastFocused = document.activeElement; origOpen(id, push); };
+  const origClose = closeProductDetail;
+  window.closeProductDetail = function(push){ origClose(push); if(lastFocused) lastFocused.focus(); lastFocused = null; };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hadisy - For Your Special Ones...</title>
+  <meta name="description" content="Hadisy - For Your Special Ones...">
+
+  <!-- Open Graph / Social Media Thumbnail -->
+  <meta property="og:title" content="Hadisy - For Your Special Ones...">
+  <meta property="og:description" content="Personalized Gifts Platform">
+  <meta property="og:image" content="https://hadisy.com/HADISY-LOGO-PNG.png">
+  <meta property="og:url" content="https://www.hadisy.com">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --rose: #f7c7c7;
+      --soft-pink: #fbe9e9;
+      --accent: #e57373;
+      --text: #4a2c2c;
+      --bg-gradient: linear-gradient(160deg, var(--soft-pink), var(--rose));
+      --white: #fff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      width: 20px;
+      height: 20px;
+      background: rgba(255, 0, 102, 0.6);
+      transform: rotate(45deg);
+      animation: floatHearts 10s linear infinite;
+      border-radius: 4px;
+    }
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { top: 0; left: -10px; }
+
+    @keyframes floatHearts {
+      0% {
+        transform: translateY(0) rotate(45deg) scale(0.8);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) rotate(45deg) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .logo-container {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background-color: #6a0c11;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 30px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .logo-container img {
+      width: 85%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3rem;
+      color: var(--accent);
+      letter-spacing: 1px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .subtitle {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      color: #7a4b4b;
+      margin: 10px 0 40px 0;
+      animation: fadeIn 2.5s ease-in-out;
+    }
+
+    .product-slider {
+      display: flex;
+      gap: 25px;
+      animation: scrollProducts 20s linear infinite;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .product {
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 15px;
+      width: 180px;
+      text-align: center;
+      transition: transform 0.3s ease;
+      animation: fadeInUp 2.5s ease-in-out;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+    }
+
+    .product img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 10px;
+    }
+
+    .product p {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      font-size: 0.85rem;
+      color: #7a4b4b;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    footer span {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scrollProducts {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      h1 { font-size: 2.2rem; }
+      .subtitle { font-size: 0.95rem; }
+      .logo-container {
+        width: 110px;
+        height: 110px;
+        margin-bottom: 20px;
+      }
+      .product {
+        width: 150px;
+        padding: 10px;
+      }
+      .product-slider {
+        animation: scrollProducts 15s linear infinite;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 1.8rem; }
+      .logo-container {
+        width: 100px;
+        height: 100px;
+      }
+      .product {
+        width: 130px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Floating Hearts -->
+  <div class="heart" style="left: 10%; animation-delay: 0s;"></div>
+  <div class="heart" style="left: 30%; animation-delay: 2s;"></div>
+  <div class="heart" style="left: 50%; animation-delay: 4s;"></div>
+  <div class="heart" style="left: 70%; animation-delay: 6s;"></div>
+  <div class="heart" style="left: 90%; animation-delay: 8s;"></div>
+
+  <div class="logo-container">
+    <img src="HADISY-LOGO-PNG.png" alt="Hadisy Logo">
+  </div>
+
+
+  <p class="subtitle">For Your Special Ones...</p>
+
+  <h1>Launching Soon</h1>
+
+<!--  <div class="product-slider">-->
+<!--    <div class="product"><img src="product1.jpg" alt="Product 1"><p>Geometric Glimmer Wall Art</p></div>-->
+<!--    <div class="product"><img src="product2.jpg" alt="Product 2"><p>Verdant Harmony Jute Wall Art</p></div>-->
+<!--    <div class="product"><img src="product3.jpg" alt="Product 3"><p>Golden Petal Decorative Flower</p></div>-->
+<!--    <div class="product"><img src="product4.jpg" alt="Product 4"><p>Sunshine Wall Mirror</p></div>-->
+<!--  </div>-->
+
+  <footer>Made with 💝 by <span>Hadisy</span></footer>
+</body>
+</html>

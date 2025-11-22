@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "hadisy-aa325",
+    "staging": "hadisyweb"
+  },
+  "targets": {},
+  "etags": {}
+}
