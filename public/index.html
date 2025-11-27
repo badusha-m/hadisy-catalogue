@@ -18,40 +18,117 @@
 
 <style>
   :root{
-    --bg:#0f1115;
-    --muted:#9aa4b2;
-    --accent:#c6a34f; /* premium gold */
-    --glass: rgba(255,255,255,0.04);
-    --card-radius:18px;
+    --bg:#0a0c0f;
+    --bg-secondary:#0f1115;
+    --muted:#8b95a6;
+    --muted-light:#a8b2c3;
+    --accent:#d4af37; /* premium gold */
+    --accent-light:#e5c158;
+    --accent-dark:#b8941f;
+    --accent-glow:rgba(212,175,55,0.3);
+    --glass: rgba(255,255,255,0.06);
+    --glass-border: rgba(255,255,255,0.08);
+    --card-radius:20px;
     --touch:48px;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.15);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.2);
+    --shadow-glow: 0 0 40px rgba(212,175,55,0.15);
   }
   *{box-sizing:border-box}
+  html{
+    scroll-behavior: smooth;
+  }
   html,body{height:100%}
   body{
     margin:0;
     font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
     background:
-      radial-gradient(800px 400px at 10% 10%, rgba(198,163,79,0.06), transparent 8%),
-      radial-gradient(700px 400px at 90% 90%, rgba(102,106,255,0.03), transparent 10%),
-      var(--bg);
+      radial-gradient(1200px 600px at 0% 0%, rgba(212,175,55,0.08), transparent 50%),
+      radial-gradient(1000px 500px at 100% 100%, rgba(138,149,166,0.04), transparent 50%),
+      linear-gradient(180deg, #0a0c0f 0%, #0f1115 100%);
     color:#e6eef8;
     -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
     padding:20px;
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
+    overflow-x: hidden;
+    animation: fadeInBody 0.8s ease-out;
+  }
+  @keyframes fadeInBody {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @media (max-width: 768px) {
+    body { padding: 12px; }
+  }
+  @media (max-width: 480px) {
+    body { padding: 10px; }
   }
 
-  .wrap{ max-width:1200px; margin:0 auto; position:relative; }
+  .wrap{ 
+    max-width:1200px; 
+    margin:0 auto; 
+    position:relative;
+    animation: slideInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes slideInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 
   header{
     display:flex;
     align-items:center;
     justify-content:space-between;
     gap:12px;
-    margin-bottom:18px;
+    margin-bottom:24px;
+    animation: fadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  }
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  /* Responsive header */
+  @media (max-width: 1024px) {
+    header { gap: 10px; margin-bottom: 16px; }
+  }
+  @media (max-width: 768px) {
+    header { gap: 8px; margin-bottom: 14px; }
+  }
+  @media (max-width: 640px) {
+    header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
   }
   .brand{ display:flex; align-items:center; gap:12px; }
+  /* Responsive brand */
+  @media (max-width: 1024px) {
+    .brand { gap: 10px; }
+  }
+  @media (max-width: 768px) {
+    .brand { gap: 8px; }
+  }
+  @media (max-width: 640px) {
+    .brand { width: 100%; justify-content: flex-start; gap: 10px; }
+  }
   .logo-img{
     width:64px;
     height:64px;
@@ -59,12 +136,69 @@
     padding:0.5px;
     display:grid;
     place-items:center;
-    background:transparent;
-    border:3px solid rgba(198,163,79,0.95); /* premium gold ring */
-    box-shadow: 0 8px 22px rgba(2,6,12,0.55), 0 4px 12px rgba(198,163,79,0.06);
+    background:linear-gradient(135deg, rgba(212,175,55,0.1), rgba(212,175,55,0.05));
+    border:3px solid var(--accent);
+    box-shadow: 
+      0 8px 32px rgba(0,0,0,0.4),
+      0 0 0 1px rgba(212,175,55,0.2),
+      inset 0 1px 0 rgba(255,255,255,0.1);
     position:relative;
     overflow:hidden;
     flex:0 0 auto;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: logoGlow 2s ease-in-out infinite;
+  }
+  @keyframes logoGlow {
+    0%, 100% {
+      box-shadow: 
+        0 8px 32px rgba(0,0,0,0.4),
+        0 0 0 1px rgba(212,175,55,0.2),
+        0 0 20px rgba(212,175,55,0.1),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+    50% {
+      box-shadow: 
+        0 8px 32px rgba(0,0,0,0.4),
+        0 0 0 1px rgba(212,175,55,0.3),
+        0 0 30px rgba(212,175,55,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+  }
+  .logo-img:hover {
+    transform: scale(1.05) rotate(5deg);
+    box-shadow: 
+      0 12px 40px rgba(0,0,0,0.5),
+      0 0 0 1px rgba(212,175,55,0.4),
+      0 0 40px rgba(212,175,55,0.3),
+      inset 0 1px 0 rgba(255,255,255,0.15);
+  }
+  /* Responsive logo sizing */
+  @media (max-width: 1024px) {
+    .logo-img {
+      width: 56px;
+      height: 56px;
+      border-width: 2.5px;
+    }
+  }
+  @media (max-width: 768px) {
+    .logo-img {
+      width: 52px;
+      height: 52px;
+      border-width: 2px;
+    }
+  }
+  @media (max-width: 480px) {
+    .logo-img {
+      width: 48px;
+      height: 48px;
+      border-width: 2px;
+    }
+  }
+  @media (max-width: 360px) {
+    .logo-img {
+      width: 44px;
+      height: 44px;
+    }
   }
 
   .logo-img img{
@@ -76,103 +210,377 @@
     -webkit-user-drag:none;
   }
 
-  h1{ font-family: "Playfair Display", serif; font-size:18px; margin:0; }
+  h1{ 
+    font-family: "Playfair Display", serif; 
+    font-size:18px; 
+    margin:0;
+    background: linear-gradient(135deg, #ffffff 0%, var(--accent-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+  }
   p.sub{
     margin:0;
-    color:var(--accent);   /* same premium gold */
+    color:var(--accent);
     font-size:13px;
     font-weight:400;
+    letter-spacing: 0.3px;
+    opacity: 0.9;
+    transition: all 0.3s ease;
+  }
+  .brand:hover h1 {
+    background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .brand:hover p.sub {
+    opacity: 1;
+    color: var(--accent-light);
+  }
+  /* Responsive brand text */
+  @media (max-width: 768px) {
+    h1 { font-size: 16px; }
+    p.sub { font-size: 12px; }
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 15px; }
+    p.sub { font-size: 11px; }
+  }
+  @media (max-width: 360px) {
+    h1 { font-size: 14px; }
+    p.sub { font-size: 10px; }
   }
 
   .controls{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  /* Responsive controls layout */
+  @media (max-width: 768px) {
+    .controls { gap: 10px; }
+  }
+  @media (max-width: 640px) {
+    .controls { gap: 8px; width: 100%; }
+  }
 
   /* Filters: horizontal scroll friendly */
   .filters{
-    background:var(--glass);
-    padding:6px;
-    border-radius:16px;
-    display:block;                 /* use inline-level scrolling container */
-    box-shadow: 0 6px 18px rgba(2,6,12,0.55);
-    border:1px solid rgba(255,255,255,0.03);
+    background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding:8px;
+    border-radius:18px;
+    display:block;
+    box-shadow: 
+      0 8px 32px rgba(0,0,0,0.3),
+      inset 0 1px 0 rgba(255,255,255,0.1);
+    border:1px solid var(--glass-border);
     overflow-x:auto;
     overflow-y:hidden;
-    -webkit-overflow-scrolling:touch; /* smooth scrolling on iOS */
-    white-space:nowrap;             /* keep buttons in one line so they scroll horizontally */
-    -ms-overflow-style: none;       /* hide scrollbar in IE/Edge */
-    scrollbar-width: none;          /* hide scrollbar in Firefox */
-    touch-action: pan-x;            /* horizontal pan for better UX */
+    -webkit-overflow-scrolling:touch;
+    white-space:nowrap;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    touch-action: pan-x;
+    flex: 1 1 auto;
+    min-width: 0;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .filters:hover {
+    border-color: rgba(212,175,55,0.2);
+    box-shadow: 
+      0 12px 40px rgba(0,0,0,0.4),
+      inset 0 1px 0 rgba(255,255,255,0.15);
   }
   .filters::-webkit-scrollbar{ display:none; }
+  /* Responsive filters container */
+  @media (max-width: 1024px) {
+    .filters { padding: 5px; border-radius: 14px; }
+  }
+  @media (max-width: 768px) {
+    .filters { padding: 4px; border-radius: 12px; }
+  }
+  @media (max-width: 640px) {
+    .filters { width: 100%; order: 2; }
+  }
 
   .filters button{
-    display:inline-block;           /* inline blocks play nicely with white-space:nowrap */
+    display:inline-block;
     background:transparent;
     color:var(--muted);
     border:0;
-    padding:10px 14px;
+    padding:10px 16px;
     min-width:86px;
-    margin:0 6px;                   /* small separation between pills */
-    border-radius:12px;
+    margin:0 4px;
+    border-radius:14px;
     cursor:pointer;
-    font-weight:700;
+    font-weight:600;
     font-size:13px;
-    transition: all .18s cubic-bezier(.2,.9,.3,1);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     vertical-align:middle;
-    -webkit-tap-highlight-color: rgba(0,0,0,0); /* remove tap highlight */
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
     box-shadow:none;
+    position:relative;
+    overflow:hidden;
   }
-  .filters button:focus{ outline:2px solid rgba(198,163,79,0.14); outline-offset:3px }
+  .filters button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(212,175,55,0.1), transparent);
+    transition: left 0.5s ease;
+  }
+  .filters button:hover::before {
+    left: 100%;
+  }
+  .filters button:hover {
+    color: var(--muted-light);
+    transform: translateY(-2px);
+  }
+  /* Responsive filter buttons */
+  @media (max-width: 1024px) {
+    .filters button {
+      padding: 9px 12px;
+      min-width: 80px;
+      font-size: 12px;
+      margin: 0 5px;
+    }
+  }
+  @media (max-width: 768px) {
+    .filters button {
+      padding: 8px 12px;
+      min-width: 75px;
+      font-size: 12px;
+      margin: 0 4px;
+      border-radius: 10px;
+    }
+  }
+  @media (max-width: 480px) {
+    .filters button {
+      padding: 8px 10px;
+      min-width: 70px;
+      font-size: 11px;
+      margin: 0 3px;
+    }
+  }
+  @media (max-width: 360px) {
+    .filters button {
+      padding: 7px 9px;
+      min-width: 65px;
+      font-size: 10px;
+    }
+  }
+  .filters button:focus{ 
+    outline:2px solid var(--accent-glow); 
+    outline-offset:3px;
+  }
   .filters button.active{
-    background: linear-gradient(90deg, rgba(198,163,79,0.12), rgba(198,163,79,0.06));
+    background: linear-gradient(135deg, rgba(212,175,55,0.2), rgba(212,175,55,0.1));
     color:var(--accent);
-    transform:translateY(-3px);
-    box-shadow: 0 8px 28px rgba(198,163,79,0.06);
+    transform:translateY(-2px) scale(1.02);
+    box-shadow: 
+      0 8px 24px rgba(212,175,55,0.2),
+      0 0 0 1px rgba(212,175,55,0.3),
+      inset 0 1px 0 rgba(255,255,255,0.1);
+    font-weight: 700;
+  }
+  .filters button.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    border-radius: 2px;
+    animation: activePulse 2s ease-in-out infinite;
+  }
+  @keyframes activePulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
   }
 
   .cta{ display:flex; gap:8px; align-items:center; }
+  /* Responsive CTA container */
+  @media (max-width: 1024px) {
+    .cta { gap: 6px; }
+  }
+  @media (max-width: 640px) {
+    .cta { width: 100%; order: 1; justify-content: stretch; gap: 8px; }
+  }
   .btn{
-    background:linear-gradient(90deg,#111317,#151718);
-    border:1px solid rgba(255,255,255,0.04);
-    padding:9px 12px;
-    border-radius:12px;
-    font-weight:700;
+    background:linear-gradient(135deg, rgba(17,19,23,0.9), rgba(21,23,24,0.9));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border:1px solid var(--glass-border);
+    padding:10px 16px;
+    border-radius:14px;
+    font-weight:600;
     font-size:13px;
     cursor:pointer;
     color:#fff;
-    box-shadow: 0 8px 30px rgba(2,6,12,0.6);
+    box-shadow: 
+      0 4px 16px rgba(0,0,0,0.3),
+      inset 0 1px 0 rgba(255,255,255,0.1);
     height:var(--touch);
     -webkit-tap-highlight-color: rgba(0,0,0,0);
+    white-space: nowrap;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+  .btn:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+      0 8px 24px rgba(0,0,0,0.4),
+      inset 0 1px 0 rgba(255,255,255,0.15);
+    border-color: rgba(255,255,255,0.12);
+  }
+  .btn:active {
+    transform: translateY(0);
+  }
+  /* Responsive buttons */
+  @media (max-width: 1024px) {
+    .btn {
+      padding: 8px 11px;
+      font-size: 12px;
+      height: 44px;
+    }
+  }
+  @media (max-width: 768px) {
+    .btn {
+      padding: 8px 10px;
+      font-size: 12px;
+      height: 42px;
+    }
+  }
+  @media (max-width: 640px) {
+    .btn {
+      flex: 1 1 auto;
+      padding: 10px 12px;
+      font-size: 13px;
+      height: 44px;
+    }
+  }
+  @media (max-width: 480px) {
+    .btn {
+      padding: 9px 10px;
+      font-size: 12px;
+      height: 42px;
+    }
+  }
+  @media (max-width: 360px) {
+    .btn {
+      padding: 8px 9px;
+      font-size: 11px;
+      height: 40px;
+    }
   }
   .btn.primary{
-    background:linear-gradient(90deg, rgba(198,163,79,0.14), rgba(198,163,79,0.06));
+    background:linear-gradient(135deg, rgba(212,175,55,0.2), rgba(212,175,55,0.1));
     color:var(--accent);
-    border:1px solid rgba(198,163,79,0.12);
+    border:1px solid rgba(212,175,55,0.3);
+    box-shadow: 
+      0 4px 16px rgba(212,175,55,0.2),
+      inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+  .btn.primary:hover {
+    background:linear-gradient(135deg, rgba(212,175,55,0.25), rgba(212,175,55,0.15));
+    border-color: rgba(212,175,55,0.4);
+    box-shadow: 
+      0 8px 24px rgba(212,175,55,0.3),
+      inset 0 1px 0 rgba(255,255,255,0.15);
+    color: var(--accent-light);
   }
 
   /* Grid: responsive - desktop/tablet */
   .grid{
-    margin-top:14px;
+    margin-top:20px;
     display:grid;
     grid-template-columns: repeat(3, 1fr);
-    gap:14px;
+    gap:20px;
     align-items:start;
+    animation: fadeInGrid 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
   }
-  @media (max-width:1000px){ .grid{ grid-template-columns: repeat(2,1fr) } }
+  @keyframes fadeInGrid {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  /* Large tablets and small desktops */
+  @media (max-width: 1200px) {
+    .grid { gap: 12px; }
+  }
+  /* Tablets */
+  @media (max-width: 1000px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+  }
+  /* Small tablets */
+  @media (max-width: 768px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+  }
 
   /* Mobile: 2 columns on most phones, 1 column on very narrow devices */
-  @media (max-width:640px){
-    header{ flex-direction:column; align-items:flex-start; gap:10px; }
-    .grid{
-      grid-template-columns: repeat(2, minmax(0, 1fr)); /* two cards per row on mobile */
-      gap:10px;                                /* slightly smaller gap for mobile */
+  @media (max-width: 640px) {
+    header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .brand {
+      width: 100%;
+      justify-content: flex-start;
+    }
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+  }
+
+  /* Small mobile devices */
+  @media (max-width: 480px) {
+    .grid {
+      gap: 8px;
     }
   }
 
   /* Extra-small phones — if the viewport is very narrow, switch to single column */
-  @media (max-width:360px){
-    .grid{
-      grid-template-columns: 1fr; /* single column for very narrow screens */
-      gap:10px;
+  @media (max-width: 360px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
     }
   }
 
@@ -254,13 +662,15 @@
 
   /* Card */
   .card{
-    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border-radius: var(--card-radius);
-    padding:12px;
-    border:1px solid rgba(255,255,255,0.03);
+    padding:14px;
+    border:1px solid var(--glass-border);
     overflow:hidden;
     position:relative;
-    transition: transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s, opacity .28s ease;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     transform-origin:center;
     cursor:pointer;
     min-height:auto;
@@ -268,47 +678,205 @@
     flex-direction:column;
     -webkit-touch-callout: none;
     -webkit-user-select:none;
+    box-shadow: 
+      0 4px 20px rgba(0,0,0,0.2),
+      inset 0 1px 0 rgba(255,255,255,0.08);
+    opacity: 0;
+    animation: cardFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
-  .card.hidden { opacity:0; transform:translateY(6px) scale(.995); pointer-events:none; height:0; padding:0; margin:0; overflow:hidden; }
+  @keyframes cardFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .card:hover::before {
+    opacity: 1;
+  }
+  /* Responsive card padding */
+  @media (max-width: 1024px) {
+    .card { padding: 11px; border-radius: 16px; }
+  }
+  @media (max-width: 768px) {
+    .card { padding: 10px; border-radius: 14px; }
+  }
+  @media (max-width: 480px) {
+    .card { padding: 8px; border-radius: 12px; }
+  }
+  .card.hidden { 
+    opacity:0; 
+    transform:translateY(6px) scale(.995); 
+    pointer-events:none; 
+    height:0; 
+    padding:0; 
+    margin:0; 
+    overflow:hidden;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
 
-  .card:hover{ transform:translateY(-6px) scale(1.01); box-shadow: 0 18px 50px rgba(2,6,12,0.7), 0 6px 18px rgba(198,163,79,0.04); }
+  .card:hover{ 
+    transform:translateY(-8px) scale(1.02); 
+    box-shadow: 
+      0 20px 60px rgba(0,0,0,0.4),
+      0 0 0 1px rgba(212,175,55,0.2),
+      0 0 40px rgba(212,175,55,0.15),
+      inset 0 1px 0 rgba(255,255,255,0.12);
+    border-color: rgba(212,175,55,0.3);
+    background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+  }
+  .card:active {
+    transform: translateY(-4px) scale(1.01);
+  }
 
   /* Portrait image area — use aspect-ratio to force portrait images */
   .image-wrap{
-    border-radius:12px;
+    border-radius:14px;
     overflow:hidden;
     position:relative;
-    aspect-ratio: 3 / 4;      /* forces portrait ratio */
+    aspect-ratio: 3 / 4;
     width:100%;
-    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.0));
-    box-shadow: inset 0 -10px 40px rgba(0,0,0,0.35);
+    background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.0));
+    box-shadow: 
+      inset 0 -10px 40px rgba(0,0,0,0.4),
+      0 4px 12px rgba(0,0,0,0.2);
     flex:0 0 auto;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .card:hover .image-wrap {
+    box-shadow: 
+      inset 0 -10px 40px rgba(0,0,0,0.5),
+      0 8px 24px rgba(0,0,0,0.3);
+    border-radius: 16px;
+  }
+  /* Responsive image wrap */
+  @media (max-width: 1024px) {
+    .image-wrap { border-radius: 10px; }
+  }
+  @media (max-width: 768px) {
+    .image-wrap { border-radius: 10px; }
+  }
+  @media (max-width: 480px) {
+    .image-wrap { border-radius: 8px; }
   }
   .image-wrap img{
     width:100%;
     height:100%;
-    object-fit:cover;         /* fills portrait box without distortion */
+    object-fit:cover;
     display:block;
     transform-origin:center;
-    transition: transform .8s cubic-bezier(.2,.9,.3,1);
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
     pointer-events:none;
     -webkit-user-drag:none;
+    filter: brightness(0.95);
   }
-  .card:hover .image-wrap img{ transform: scale(1.05) rotate(-0.4deg); }
+  .card:hover .image-wrap img{ 
+    transform: scale(1.08) rotate(-1deg); 
+    filter: brightness(1.05);
+  }
 
-  .meta{ display:flex; align-items:flex-start; justify-content:space-between; margin-top:12px; gap:10px; flex:1 1 auto; }
-  .title{ font-weight:800; font-size:15px; letter-spacing:0.1px; color:#fff }
-  .subt{ color:var(--muted); font-size:13px; margin-top:6px }
+  .meta{ 
+    display:flex; 
+    align-items:flex-start; 
+    justify-content:space-between; 
+    margin-top:12px; 
+    gap:10px; 
+    flex:1 1 auto;
+    transition: all 0.3s ease;
+  }
+  .title{ 
+    font-weight:700; 
+    font-size:15px; 
+    letter-spacing:0.2px; 
+    color:#fff;
+    line-height: 1.3;
+    transition: all 0.3s ease;
+  }
+  .card:hover .title {
+    color: var(--accent-light);
+  }
+  .subt{ 
+    color:var(--muted); 
+    font-size:13px; 
+    margin-top:6px;
+    transition: all 0.3s ease;
+  }
+  .card:hover .subt {
+    color: var(--muted-light);
+  }
+  /* Responsive meta and text */
+  @media (max-width: 1024px) {
+    .meta { margin-top: 10px; gap: 8px; }
+    .title { font-size: 14px; }
+    .subt { font-size: 12px; margin-top: 5px; }
+  }
+  @media (max-width: 768px) {
+    .meta { margin-top: 8px; gap: 6px; }
+    .title { font-size: 13px; }
+    .subt { font-size: 11px; margin-top: 4px; }
+  }
+  @media (max-width: 480px) {
+    .meta { margin-top: 6px; gap: 5px; }
+    .title { font-size: 12px; }
+    .subt { font-size: 10px; margin-top: 3px; }
+  }
 
   .tag{
-    background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-radius:10px;
-    padding:6px 8px;
+    padding:6px 10px;
     font-size:12px;
     color:var(--muted);
-    border:1px solid rgba(255,255,255,0.02);
-    font-weight:700;
+    border:1px solid var(--glass-border);
+    font-weight:600;
     white-space:nowrap;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .card:hover .tag {
+    background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(212,175,55,0.08));
+    color: var(--accent);
+    border-color: rgba(212,175,55,0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(212,175,55,0.2);
+  }
+  /* Responsive tag */
+  @media (max-width: 1024px) {
+    .tag {
+      padding: 5px 7px;
+      font-size: 11px;
+      border-radius: 8px;
+    }
+  }
+  @media (max-width: 768px) {
+    .tag {
+      padding: 5px 6px;
+      font-size: 10px;
+      border-radius: 8px;
+    }
+  }
+  @media (max-width: 480px) {
+    .tag {
+      padding: 4px 6px;
+      font-size: 9px;
+      border-radius: 6px;
+    }
   }
 
   /* Mobile: stack meta so tag doesn't hide title */
@@ -317,14 +885,72 @@
     .meta .tag{ align-self:flex-start; position:static; box-shadow:none; }
     .image-wrap{ margin-bottom:6px; }
   }
+  @media (max-width: 480px) {
+    .meta { gap: 6px; }
+    .image-wrap { margin-bottom: 4px; }
+  }
 
   /* Show animation helper when items appear */
   .card.show-in {
-    animation: showIn .36s cubic-bezier(.2,.9,.3,1);
+    animation: showIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   }
   @keyframes showIn {
-    from { opacity:0; transform: translateY(10px) scale(.995) }
-    to   { opacity:1; transform: translateY(0) scale(1) }
+    from { 
+      opacity:0; 
+      transform: translateY(20px) scale(0.95);
+    }
+    to { 
+      opacity:1; 
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* Drop animation for filter changes */
+  .card.drop-in {
+    animation: dropIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    transform-origin: center top;
+  }
+  @keyframes dropIn {
+    0% {
+      opacity: 0;
+      transform: translateY(-150px) scale(0.7) rotateX(-20deg);
+      filter: blur(6px);
+    }
+    40% {
+      opacity: 0.6;
+      transform: translateY(15px) scale(1.08) rotateX(8deg);
+      filter: blur(2px);
+    }
+    70% {
+      opacity: 0.9;
+      transform: translateY(-5px) scale(0.98) rotateX(-2deg);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotateX(0deg);
+      filter: blur(0);
+    }
+  }
+
+  .card.drop-out {
+    animation: dropOut 0.35s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+    transform-origin: center top;
+  }
+  @keyframes dropOut {
+    0% {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotateX(0deg);
+      filter: blur(0);
+    }
+    50% {
+      opacity: 0.5;
+      transform: translateY(25px) scale(0.95) rotateX(5deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(80px) scale(0.85) rotateX(15deg);
+      filter: blur(3px);
+    }
   }
 
   /* Footer — richer layout */
@@ -365,152 +991,182 @@
     .footer-grid{ flex-direction:column; gap:10px; }
   }
 
-  /* Product detail overlay (full-screen panel) */
-  .detail-panel{
-    position:fixed;
-    inset:0;
-    display:none;
-    z-index:90;
-    align-items:center;
-    justify-content:center;
-    background:linear-gradient(180deg, rgba(2,4,6,0.6), rgba(2,4,6,0.95));
-    padding:10px;
+  /* Notification toast */
+  .notification-toast{
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(198,163,79,0.95);
+    color: #0f1115;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    z-index: 10000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    animation: slideUp 0.3s ease;
+    max-width: 90%;
+    text-align: center;
   }
-  .detail-panel.open{ display:flex; }
-  .detail-card{
-    width:min(1100px,98%);
-    max-height:92vh;
-    background:linear-gradient(180deg,#0b0c0e,#0f1113);
-    border-radius:16px;
-    padding:16px;
-    display:grid;
-    grid-template-columns: 1fr 360px;
-    gap:14px;
-    border:1px solid rgba(255,255,255,0.03);
-    position:relative;
-  }
-  @media (max-width:980px){
-    .detail-card{ grid-template-columns: 1fr; padding:12px; gap:8px; max-height:100vh; height:100vh; border-radius:12px; }
-  }
-
-  /* Carousel */
-  .carousel{
-    position:relative;
-    background:transparent;
-    border-radius:12px;
-    overflow:hidden;
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-    align-items:center;
-    justify-content:center;
-  }
-  .carousel .frame{
-    width:100%;
-    height:60vh;
-    max-height:640px;
-    border-radius:12px;
-    overflow:hidden;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-  }
-  @media (max-width:980px){ .carousel .frame{ height:44vh } }
-
-  .carousel img{
-    max-width:100%;
-    max-height:100%;
-    object-fit:contain;
-    display:block;
-    user-select:none;
-    -webkit-user-drag:none;
-  }
-
-  .nav-arrows{
-    position:absolute;
-    left:8px;
-    right:8px;
-    top:50%;
-    transform:translateY(-50%);
-    display:flex;
-    justify-content:space-between;
-    pointer-events:none;
-  }
-  .nav-arrows button{
-    pointer-events:auto;
-    background:linear-gradient(180deg, rgba(0,0,0,0.3), rgba(0,0,0,0.5));
-    border:1px solid rgba(255,255,255,0.04);
-    color:#fff;
-    padding:10px 12px;
-    border-radius:12px;
-    cursor:pointer;
-    font-weight:800;
-    backdrop-filter: blur(6px);
-  }
-
-  .thumbs{
-    display:flex;
-    gap:8px;
-    align-items:center;
-    overflow:auto;
-    padding-bottom:6px;
-    width:100%;
-  }
-  .thumbs img{
-    width:72px;
-    height:72px;
-    object-fit:cover;
-    border-radius:10px;
-    cursor:pointer;
-    border:2px solid transparent;
-    flex:0 0 auto;
-  }
-  @media (max-width:980px){ .thumbs img{ width:62px; height:62px } }
-  .thumbs img.active{ border-color: rgba(198,163,79,0.9); transform:translateY(-3px); box-shadow: 0 10px 24px rgba(198,163,79,0.06); }
-
-  .detail-meta{
-    color:#e6eef8;
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-  }
-  .detail-meta .title{ font-size:20px; font-weight:800; }
-  .detail-meta .category{ display:inline-block; padding:6px 10px; border-radius:999px; background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); color:var(--muted); font-weight:800; font-size:13px; border:1px solid rgba(255,255,255,0.02); }
-
-  .detail-meta .desc{ color:var(--muted); line-height:1.5; font-size:14px; white-space:pre-wrap; overflow:auto; max-height:40vh; padding-right:6px; }
-
-  .detail-meta .actions{ display:flex; gap:10px; margin-top:auto; }
-  .detail-meta .btn{ padding:10px 14px; border-radius:10px; font-weight:700; height:44px; }
-
-  .close-detail{ position:absolute; top:10px; right:12px; background:transparent; border:0; color:var(--muted); font-size:18px; cursor:pointer; font-weight:800; z-index:120; }
-
-  /* Mobile sticky contact bar (shows only when detail open and small screens) */
-  .mobile-contact {
-    display:none;
-  }
-  @media (max-width:980px){
-    .detail-meta .desc{ max-height:32vh }
-    .mobile-contact{
-      display:flex;
-      position:fixed;
-      left:0;
-      right:0;
-      bottom:0;
-      z-index:120;
-      gap:8px;
-      padding:10px;
-      background:linear-gradient(180deg, rgba(10,12,14,0.95), rgba(6,8,10,0.98));
-      border-top:1px solid rgba(255,255,255,0.03);
-      justify-content:center;
-      align-items:center;
+  @keyframes slideUp {
+    from {
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
     }
-    .mobile-contact .btn{
-      flex:1 1 auto;
-      padding:12px;
-      font-size:16px;
-      border-radius:10px;
-      height:48px;
+    to {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  }
+  @keyframes slideDown {
+    from {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+    }
+  }
+  @media (max-width: 640px) {
+    .notification-toast {
+      font-size: 12px;
+      padding: 10px 16px;
+      bottom: 15px;
+    }
+  }
+
+  /* Message Modal */
+  .message-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 20px;
+    animation: fadeIn 0.2s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .message-modal {
+    background: linear-gradient(180deg, #0b0c0e, #0f1113);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.1);
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    animation: slideUpModal 0.3s ease;
+  }
+  @keyframes slideUpModal {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  .message-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .message-modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .message-modal-close {
+    background: transparent;
+    border: 0;
+    color: var(--muted);
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+  .message-modal-close:hover {
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+  }
+  .message-modal-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .message-textarea {
+    width: 100%;
+    min-height: 200px;
+    padding: 16px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    color: #e6eef8;
+    font-size: 14px;
+    font-family: inherit;
+    line-height: 1.6;
+    resize: vertical;
+    outline: none;
+  }
+  .message-textarea:focus {
+    border-color: var(--accent);
+    background: rgba(255,255,255,0.05);
+  }
+  .message-modal-actions {
+    display: flex;
+    gap: 12px;
+  }
+  .message-modal-actions .btn {
+    flex: 1;
+    min-width: 0;
+  }
+  .message-modal-hint {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 640px) {
+    .message-modal {
+      max-height: 95vh;
+      border-radius: 12px;
+    }
+    .message-modal-header {
+      padding: 16px;
+    }
+    .message-modal-header h3 {
+      font-size: 16px;
+    }
+    .message-modal-body {
+      padding: 16px;
+    }
+    .message-textarea {
+      min-height: 150px;
+      font-size: 13px;
+    }
+    .message-modal-actions {
+      flex-direction: column;
     }
   }
 
@@ -592,42 +1248,6 @@
     </script>
   </div>
 
-  <!-- Product Detail Panel (Single-page view) -->
-  <div id="detailPanel" class="detail-panel" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="detail-card" role="document">
-      <button class="close-detail" id="closeDetail" aria-label="Close detail">✕</button>
-
-      <section class="carousel" id="carousel">
-        <div class="frame" id="carouselFrame" aria-live="polite">
-          <img id="carouselImg" src="" alt="Product image">
-        </div>
-        <div class="nav-arrows" aria-hidden>
-          <button id="prevBtn" aria-label="Previous image">‹</button>
-          <button id="nextBtn" aria-label="Next image">›</button>
-        </div>
-        <div class="thumbs" id="thumbs" aria-label="Image thumbnails"></div>
-      </section>
-
-      <aside class="detail-meta" id="detailMeta">
-        <div>
-          <div class="category" id="detailCategory"></div>
-          <div class="title" id="detailTitle"></div>
-        </div>
-        <div class="desc muted" id="detailDesc"></div>
-
-        <div class="actions">
-          <button class="btn" id="contactBtn">Contact on Instagram</button>
-          <button class="btn" id="whBtn">WhatsApp</button>
-        </div>
-      </aside>
-    </div>
-  </div>
-
-  <!-- mobile sticky contact -->
-  <div id="mobileContact" class="mobile-contact" aria-hidden="true">
-    <button id="mobileWhats" class="btn primary">WhatsApp</button>
-    <button id="mobileInsta" class="btn">Instagram</button>
-  </div>
 
 <script>
 /* ------------------------
@@ -635,7 +1255,25 @@
    Edit image URLs / descriptions here.
    category values must match filter data-filter keys (hyphenated)
    ------------------------ */
-const PRODUCTS = [
+   const PRODUCTS = [
+  { id:13, category:'photo-frames', title:'Christmas Photo Frame', subtitle:'',
+    images:[
+      'products/pf-006-a.jpg',
+      'products/pf-006-b.jpg',
+      'products/pf-006-c.jpg',
+      'products/pf-006-d.jpg'
+    ],
+    description: 'A classic rectangular picture frame featuring an outer red border and an inner white border. This two-color design helps the displayed photo stand out and is commonly used for festive or Christmas-themed portraits, as suggested by the candy cane photo inside.' },
+    
+  { id:11, category:'t-shirt', title:'Personalized Christmas T-Shirt', subtitle:'',
+    images:[
+      'products/ts-001-a.jpg',
+      'products/ts-001-b.jpg',
+      'products/ts-001-c.jpg',
+      'products/ts-001-d.jpg',
+      'products/ts-001-e.jpg'
+    ],
+    description: 'A white, short-sleeved t-shirt featuring a custom-printed image.' },
   { id:1, category:'mugs', title:'Custom Printed Coffee Mug', subtitle:'',
     images:[
       'products/mg-001-a.jpg',
@@ -653,6 +1291,36 @@ const PRODUCTS = [
       'products/hc-001-d.jpg',
     ], description:'A handmade, circular piece of decorative wall art created by coiling colored rope or yarn in segments of red, brown, and yellow. It features a central design of green painted leaves or a branch.' },
 
+  { id:18, category:'others', title:'Personalized 3D Crystal Cube', subtitle:'',
+    images:[
+      'products/oth-005-a.jpg',
+      'products/oth-005-b.jpg',
+      'products/oth-005-c.jpg',
+      'products/oth-005-d.jpg',
+      'products/oth-005-e.jpg',
+      'products/oth-005-f.jpg'
+    ],
+    description: 'A solid block of clear crystal featuring a complex three-dimensional image engraved inside the block.' },
+  
+  { id:20, category:'photo-frames', title:'Geometric Multi-Photo Wall Collage Frame', subtitle:'',
+    images:[
+      'products/pf-010-a.jpg',
+      'products/pf-010-b.jpg',
+      'products/pf-010-c.jpg',
+      'products/pf-010-d.jpg',
+      'products/pf-010-e.jpg'
+    ],
+    description: 'A black, decorative wall frame designed as a collage that holds multiple photographs within interconnected rectangular apertures. The geometric design gives a modern, abstract, and somewhat three-dimensional or shadow-box appearance to the collection of pictures.' },
+
+  { id:14, category:'photo-frames', title:'Laser-Cut Decorative Photo Frame', subtitle:'',
+    images:[
+      'products/pf-007-a.jpg',
+      'products/pf-007-b.jpg',
+      'products/pf-007-c.jpg',
+      'products/pf-007-d.jpg'
+    ],
+    description: 'A black rectangular picture frame featuring an elaborate, laser-cut white decorative mat with a fan or feather-like geometric pattern, giving it an Art Deco or vintage appeal' },
+
   { id:3, category:'photo-frames', title:'Wood Grain Rectangular Photo Frame ', subtitle:'',
     images:[
       'products/pf-003-a.jpg',
@@ -663,6 +1331,24 @@ const PRODUCTS = [
     ],
     description: 'A classic, simple rectangular photo frame with a light, natural wood grain finish, designed for tabletop display (or wall hanging) of a single portrait-oriented photograph.' },
 
+  { id:19, category:'photo-frames', title:'Hexagonal Wood Wall Photo Frame', subtitle:'',
+    images:[
+      'products/pf-009-a.jpg',
+      'products/pf-009-b.jpg',
+      'products/pf-009-c.jpg',
+      'products/pf-009-d.jpg',
+      'products/pf-009-e.jpg'
+    ],
+    description: 'A wooden picture frame shaped like a hexagon with a light, natural wood finish. It is designed to be hung on a wall using a braided rope attached to the top, offering a modern, geometric alternative to traditional rectangular frames.' },
+
+{ id:5, category:'handcrafts', title:'Circular Geometric Mirror Wall Decor', subtitle:'',
+    images:[
+      'products/hc-002-a.jpg',
+      'products/hc-002-b.jpg',
+      'products/hc-002-c.jpg',
+      'products/hc-002-d.jpg',
+    ], description:'A round, decorative wall hanging featuring a light blue/lavender base with a detailed geometric and patterned design, accented by numerous small, circular mirror pieces. It is displayed as a statement wall accent.' },
+
   { id:4, category:'photo-frames', title:'Round Hanging Picture Frame', subtitle:'',
     images:[
       'products/pf-002-a.jpg',
@@ -672,14 +1358,6 @@ const PRODUCTS = [
     ],
     description: 'A round, wall-hanging photo display made from wooden planks, featuring a printed family image surrounded by a colorful floral border. It hangs from a hook using a braided rope.' },
 
-  { id:5, category:'handcrafts', title:'Circular Geometric Mirror Wall Decor', subtitle:'',
-    images:[
-      'products/hc-002-a.jpg',
-      'products/hc-002-b.jpg',
-      'products/hc-002-c.jpg',
-      'products/hc-002-d.jpg',
-    ], description:'A round, decorative wall hanging featuring a light blue/lavender base with a detailed geometric and patterned design, accented by numerous small, circular mirror pieces. It is displayed as a statement wall accent.' },
-
   { id:6, category:'photo-frames', title:'Rotating Desk Photo Frame', subtitle:'',
     images:[
       'products/pf-001-a.jpg',
@@ -688,6 +1366,17 @@ const PRODUCTS = [
       'products/pf-001-d.jpg'
     ],
     description: 'A stylish desktop photo frame with a rectangular design that pivots on a dark, stable base. It features gold-tone accents in the corners and is designed to display a single portrait-oriented photo.' },
+  
+  { id:17, category:'photo-frames', title:'Butterfly Shape Multi-Photo Wall Frame', subtitle:'',
+    images:[
+      'products/pf-008-a.jpg',
+      'products/pf-008-b.jpg',
+      'products/pf-008-c.jpg',
+      'products/pf-008-d.jpg',
+      'products/pf-008-e.jpg',
+      'products/pf-008-f.jpg'
+    ],
+    description: 'A decorative wall-hanging collage frame, made of acrylic in a sleek black finish, shaped like a butterfly. It holds multiple photographs.' },
 
   { id:7, category:'photo-frames', title:'Hanging Swing Photo Frame ', subtitle:'',
     images:[
@@ -698,6 +1387,16 @@ const PRODUCTS = [
     ],
     description: 'A novelty desk photo frame featuring a large, thick black outer frame mounted on a light wood base. Inside the frame, a smaller picture of a couple is suspended from the top by ropes with floral accents, giving the illusion of them sitting on a miniature swing.' },
 
+  { id:15, category:'others', title:'LED Magic Photo Cube', subtitle:'',
+    images:[
+      'products/oth-003-a.jpg',
+      'products/oth-003-b.jpg',
+      'products/oth-003-c.jpg',
+      'products/oth-003-d.jpg',
+      'products/oth-003-e.jpg'
+    ],
+    description: 'Acrylic cube-shaped photo frame that holds a photograph on each of its six sides. It features an internal mechanism that allows it to automatically rotate and is equipped with internal LED lights that illuminate the photographs, transforming the cube into a dynamic and glowing desk lamp or decorative nightlight.' },
+
   { id:8, category:'photo-frames', title:'Devotional Photo Frame with Candle Base', subtitle:'',
     images:[
       'products/pf-005-a.jpg',
@@ -707,7 +1406,7 @@ const PRODUCTS = [
     ],
     description: 'A Simple, Devotional Photo Frame and a flat base with a dedicated space for a single light candle. It is often used as a small, personal altar or decorative accent.' },
 
-  { id:9, category:'others', title:'Personalized Photo Water Bottle', subtitle:'',
+{ id:9, category:'others', title:'Personalized Photo Water Bottle', subtitle:'',
     images:[
       'products/oth-001-a.jpg',
       'products/oth-001-b.jpg',
@@ -715,6 +1414,15 @@ const PRODUCTS = [
       'products/oth-001-d.jpg'
     ],
     description: 'A white cylindrical water bottle, featuring a custom, full-wrap print of a personal photograph or design.' },
+    
+  { id:12, category:'others', title:'Rotating Cube Photo Frame', subtitle:'',
+    images:[
+      'products/oth-002-a.jpg',
+      'products/oth-002-b.jpg',
+      'products/oth-002-c.jpg',
+      'products/oth-002-d.jpg'
+    ],
+    description: 'A cube-shaped photo display that is designed to hold a photograph on each of its six faces, allowing for the display of multiple images. These often feature a mechanism that allows the cube to slowly rotate for a dynamic display.' },
 
   { id:10, category:'caricatures', title:'Personalized Superman Caricature Standee', subtitle:'',
     images:[
@@ -722,6 +1430,16 @@ const PRODUCTS = [
       'products/cc-001-b.jpg',
     ],
     description: 'A custom-made, desktop figure where the face of a child is printed onto the body of the superhero Superman. It is mounted on a small base and is a popular personalized gift item.' },
+
+  { id:16, category:'others', title:'Rotating Photo Cube Desk Clock', subtitle:'',
+    images:[
+      'products/oth-004-a.jpg',
+      'products/oth-004-b.jpg',
+      'products/oth-004-c.jpg',
+      'products/oth-004-d.jpg',
+      'products/oth-004-e.jpg'
+    ],
+    description: 'A cube-shaped desk clock with a clock face on one side and transparent slots or frames on the other five sides for displaying personalized photographs' },
 ];
 
 /* ------------------------
@@ -740,7 +1458,7 @@ function createCard(product){
   a.dataset.id = product.id;
   a.setAttribute('role','listitem');
   a.innerHTML = `
-    <a class="image-wrap" href="#product-${product.id}">
+    <a class="image-wrap" href="product.html?id=${product.id}">
       <img loading="lazy" src="${product.images[0]}" alt="${escapeHTML(product.title)}">
     </a>
     <div class="meta">
@@ -751,11 +1469,11 @@ function createCard(product){
       <div class="tag">${escapeHTML(prettyCategoryLabel(product.category))}</div>
     </div>
   `;
-  // click handler opens detail
+  // click handler navigates to product page
   a.addEventListener('click', (e)=>{
     e.preventDefault();
     const id = Number(a.dataset.id);
-    openProductDetail(id, true);
+    window.location.href = `product.html?id=${id}`;
   });
   return a;
 }
@@ -764,8 +1482,14 @@ function renderGrid(){
   grid.innerHTML = '';
   PRODUCTS.forEach((p, i)=>{
     const card = createCard(p);
-    card.style.animationDelay = (i*0.02) + 's';
+    card.style.animationDelay = (i*0.05) + 's';
+    card.style.opacity = '0';
     grid.appendChild(card);
+    // Trigger animation
+    requestAnimationFrame(() => {
+      card.style.opacity = '1';
+      card.classList.add('show-in');
+    });
   });
 }
 renderGrid();
@@ -779,27 +1503,75 @@ const filterButtons = Array.from(document.querySelectorAll('.filters button'));
 function normalize(str){ return String(str || '').toLowerCase().trim(); }
 function setActiveButton(btn){ filterButtons.forEach(b => b.classList.remove('active')); if(btn) btn.classList.add('active'); }
 
-function showCard(card){
+function showCard(card, index = 0){
+  // Only animate if card was hidden
+  const wasHidden = card.classList.contains('hidden') || card.style.display === 'none';
+  
   card.style.display = '';
   card.classList.remove('hidden');
+  card.classList.remove('drop-out');
   card.classList.remove('show-in');
-  void card.offsetWidth;
-  card.classList.add('show-in');
-  setTimeout(()=> card.classList.remove('show-in'), 420);
+  
+  if(wasHidden) {
+    // Reset transform to ensure animation works
+    void card.offsetWidth;
+    
+    // Add drop-in animation with staggered delay
+    card.style.animationDelay = (index * 0.08) + 's';
+    card.classList.add('drop-in');
+    
+    // Clean up after animation
+    setTimeout(()=> {
+      card.classList.remove('drop-in');
+      card.style.animationDelay = '';
+    }, 600);
+  }
 }
+
 function hideCard(card){
-  card.classList.add('hidden');
-  setTimeout(()=> { if(card.classList.contains('hidden')) card.style.display = 'none'; }, 260);
-}
-function applyFilter(filter){
-  const nf = normalize(filter);
-  if(nf === 'all'){
-    Array.from(document.querySelectorAll('.card')).forEach(showCard);
+  // Only animate if card is visible
+  if(card.classList.contains('hidden') || card.style.display === 'none') {
     return;
   }
-  Array.from(document.querySelectorAll('.card')).forEach(c => {
+  
+  card.classList.remove('drop-in');
+  card.classList.add('drop-out');
+  
+  setTimeout(()=> { 
+    if(card.classList.contains('drop-out')) {
+      card.classList.add('hidden');
+      card.style.display = 'none';
+      card.classList.remove('drop-out');
+    }
+  }, 400);
+}
+
+function applyFilter(filter){
+  const nf = normalize(filter);
+  const allCards = Array.from(document.querySelectorAll('.card'));
+  
+  if(nf === 'all'){
+    // Show all cards with staggered drop animation
+    let visibleIndex = 0;
+    allCards.forEach((card) => {
+      if(card.classList.contains('hidden') || card.style.display === 'none') {
+        showCard(card, visibleIndex);
+        visibleIndex++;
+      }
+    });
+    return;
+  }
+  
+  // Filter cards and animate
+  let visibleIndex = 0;
+  allCards.forEach(c => {
     const cat = normalize(c.dataset.category);
-    if(cat === nf) showCard(c); else hideCard(c);
+    if(cat === nf) {
+      showCard(c, visibleIndex);
+      visibleIndex++;
+    } else {
+      hideCard(c);
+    }
   });
 }
 
@@ -818,185 +1590,168 @@ filterNav.addEventListener('click', (e)=>{
   if(window.innerWidth < 700) grid.scrollIntoView({behavior:'smooth', block:'start'});
 });
 
-/* ------------------------
-   DETAIL PANEL logic (carousel, open/close, routing)
-   ------------------------ */
-const detailPanel = document.getElementById('detailPanel');
-const detailCategory = document.getElementById('detailCategory');
-const detailTitle = document.getElementById('detailTitle');
-const detailDesc = document.getElementById('detailDesc');
-const carouselImg = document.getElementById('carouselImg');
-const thumbs = document.getElementById('thumbs');
-const prevBtn = document.getElementById('prevBtn');
-const nextBtn = document.getElementById('nextBtn');
-const closeDetail = document.getElementById('closeDetail');
-const contactBtn = document.getElementById('contactBtn');
-const whBtn = document.getElementById('whBtn');
-const mobileContact = document.getElementById('mobileContact');
-const mobileWhats = document.getElementById('mobileWhats');
-const mobileInsta = document.getElementById('mobileInsta');
-
-let currentProduct = null;
-let currentIndex = 0;
-
-function openProductDetail(id, pushState = false){
-  const product = PRODUCTS.find(p => p.id === Number(id));
-  if(!product) return;
-  currentProduct = product;
-  currentIndex = 0;
-  detailCategory.textContent = prettyCategoryLabel(product.category);
-  detailTitle.textContent = product.title;
-  detailDesc.textContent = product.description;
-  carouselImg.src = product.images[currentIndex];
-  renderThumbs(product.images);
-  detailPanel.classList.add('open');
-  detailPanel.setAttribute('aria-hidden','false');
-  // if mobile, show sticky contact
-  if(window.innerWidth < 980){
-    mobileContact.setAttribute('aria-hidden','false');
-    mobileContact.style.display = 'flex';
-  }
-  // update URL hash
-  if(pushState){
-    const hash = `product-${product.id}`;
-    history.pushState({ productId: product.id }, '', `#${hash}`);
-  }
-  // lock body scroll when detail open on mobile to avoid double-scrolling
-  document.documentElement.style.overflow = 'hidden';
-  document.body.style.overflow = 'hidden';
-}
-
-function closeProductDetail(pushHistory = true){
-  detailPanel.classList.remove('open');
-  detailPanel.setAttribute('aria-hidden','true');
-  currentProduct = null;
-  currentIndex = 0;
-  carouselImg.src = '';
-  thumbs.innerHTML = '';
-  mobileContact.setAttribute('aria-hidden','true');
-  mobileContact.style.display = 'none';
-  // history handling
-  if(pushHistory){
-    if(location.hash.startsWith('#product-')) history.back(); else location.hash = '';
-  }
-  // restore scroll
-  document.documentElement.style.overflow = '';
-  document.body.style.overflow = '';
-}
-
-function renderThumbs(images){
-  thumbs.innerHTML = '';
-  images.forEach((src, i) => {
-    const img = document.createElement('img');
-    img.src = src;
-    img.alt = `thumb-${i+1}`;
-    img.addEventListener('click', ()=> selectImage(i));
-    if(i === currentIndex) img.classList.add('active');
-    thumbs.appendChild(img);
-  });
-  requestAnimationFrame(()=> {
-    const active = thumbs.querySelector('img.active');
-    if(active) active.scrollIntoView({behavior:'smooth', inline:'center'});
-  });
-}
-
-function selectImage(i){
-  if(!currentProduct) return;
-  currentIndex = i;
-  carouselImg.src = currentProduct.images[currentIndex];
-  Array.from(thumbs.children).forEach((t, idx)=> t.classList.toggle('active', idx === currentIndex));
-}
-
-/* Swipe support for carousel (simple) */
-(function addSwipe(){
-  const frame = document.getElementById('carouselFrame');
-  let startX = 0, dist = 0, startTime = 0;
-  frame.addEventListener('touchstart', (e)=>{
-    startX = e.touches[0].clientX;
-    startTime = Date.now();
-  }, {passive:true});
-  frame.addEventListener('touchmove', (e)=>{
-    if(!startX) return;
-    const x = e.touches[0].clientX;
-    dist = x - startX;
-  }, {passive:true});
-  frame.addEventListener('touchend', (e)=>{
-    const elapsed = Date.now() - startTime;
-    if(Math.abs(dist) > 40 && elapsed < 600){
-      if(dist < 0) nextImage(); else prevImage();
-    }
-    startX = 0; dist = 0; startTime = 0;
-  });
-})();
-
-function prevImage(){
-  if(!currentProduct) return;
-  const len = currentProduct.images.length;
-  currentIndex = (currentIndex - 1 + len) % len;
-  selectImage(currentIndex);
-}
-function nextImage(){
-  if(!currentProduct) return;
-  const len = currentProduct.images.length;
-  currentIndex = (currentIndex + 1) % len;
-  selectImage(currentIndex);
-}
-
-prevBtn.addEventListener('click', (e)=>{ e.stopPropagation(); prevImage(); });
-nextBtn.addEventListener('click', (e)=>{ e.stopPropagation(); nextImage(); });
-
-closeDetail.addEventListener('click', ()=> closeProductDetail(true));
-detailPanel.addEventListener('click', (e)=>{ if(e.target === detailPanel) closeProductDetail(true); });
-document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeProductDetail(true); });
-
-/* CONTACT actions (pre-filled WhatsApp message with product) */
+/* CTA Buttons on main page */
 const PHONE = '919995165265';
 
-function openWhatsAppWithMessage(product){
-  const text = encodeURIComponent(`Hi Hadisy 👋, I'm interested in your products. Could you share details about availability and customization?`);
-  const url = `https://wa.me/${PHONE}?text=${text}`;
-  window.open(url, '_blank');
-}
-function openInstagram(){
-  window.open('https://instagram.com/hadisydotcom', '_blank');
-}
-
-contactBtn.addEventListener('click', ()=> {
-  if(currentProduct) openInstagram();
-  else openInstagram();
-});
-whBtn.addEventListener('click', ()=> {
-  if(currentProduct) openWhatsAppWithMessage(currentProduct);
-  else openWhatsAppWithMessage({title: 'General enquiry', id: ''});
-});
-
-mobileWhats.addEventListener('click', ()=> { if(currentProduct) openWhatsAppWithMessage(currentProduct); else openWhatsAppWithMessage({title:'General enquiry', id:''}); });
-mobileInsta.addEventListener('click', ()=> openInstagram());
-
-/* CTA Buttons on main page */
 document.getElementById('whatsappBtn').addEventListener('click', ()=>{
-  // open general whatsapp without prefilled product
-  const text = encodeURIComponent(`Hi Hadisy 👋%0AI have a question about your products.`);
+  const message = `Hello Hadisy Team,
+
+I am interested in learning more about your personalized gift products. Could you please provide information about product availability, customization options, and pricing?
+
+Thank you.`;
+  const text = encodeURIComponent(message);
   window.open(`https://wa.me/${PHONE}?text=${text}`, '_blank');
 });
-document.getElementById('instagramBtn').addEventListener('click', ()=> openInstagram());
+document.getElementById('instagramBtn').addEventListener('click', ()=> {
+  const message = `Hello Hadisy Team,\n\nI am interested in learning more about your personalized gift products. Could you please provide information about product availability, customization options, and pricing?\n\nThank you.`;
+  
+  // Instagram doesn't support pre-filled messages via deep links
+  // So we'll copy the message to clipboard and open Instagram
+  // Then show the message in a modal so users can copy it if clipboard fails
+  
+  // Try to copy to clipboard first
+  const copyToClipboard = async () => {
+    try {
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        await navigator.clipboard.writeText(message);
+        return true;
+      } else {
+        // Fallback for older browsers
+        const textArea = document.createElement('textarea');
+        textArea.value = message;
+        textArea.style.position = 'fixed';
+        textArea.style.opacity = '0';
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+          document.execCommand('copy');
+          document.body.removeChild(textArea);
+          return true;
+        } catch(e) {
+          document.body.removeChild(textArea);
+          return false;
+        }
+      }
+    } catch(e) {
+      return false;
+    }
+  };
+  
+  // Copy message and show notification
+  copyToClipboard().then((copied) => {
+    // Open Instagram
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    if(isMobile){
+      // Try to open Instagram app first
+      window.location.href = 'instagram://user?username=hadisydotcom';
+      // Fallback to web after delay
+      setTimeout(() => {
+        window.open('https://www.instagram.com/hadisydotcom/', '_blank');
+      }, 1000);
+    } else {
+      window.open('https://www.instagram.com/hadisydotcom/', '_blank');
+    }
+    
+    // Show message modal with the text
+    showMessageModal(message, copied);
+  });
+});
 
-/* Support deep-linking: open if location.hash is product-{id} */
-function handleHash(){
-  const h = location.hash.replace('#','');
-  if(h.startsWith('product-')){
-    const id = Number(h.split('product-')[1]);
-    if(!isNaN(id)) openProductDetail(id, false);
-  } else {
-    if(detailPanel.classList.contains('open')) closeProductDetail(false);
+// Helper function to show notification
+function showNotification(text){
+  const notification = document.createElement('div');
+  notification.className = 'notification-toast';
+  notification.textContent = text;
+  document.body.appendChild(notification);
+  
+  setTimeout(() => {
+    notification.style.animation = 'slideDown 0.3s ease';
+    setTimeout(() => notification.remove(), 300);
+  }, 3000);
+}
+
+// Show message modal with copy functionality
+function showMessageModal(message, wasCopied){
+  // Create modal overlay
+  const overlay = document.createElement('div');
+  overlay.className = 'message-modal-overlay';
+  overlay.innerHTML = `
+    <div class="message-modal">
+      <div class="message-modal-header">
+        <h3>Your Message (Ready to Paste)</h3>
+        <button class="message-modal-close" onclick="this.closest('.message-modal-overlay').remove()">×</button>
+      </div>
+      <div class="message-modal-body">
+        <textarea readonly class="message-textarea" id="messageText">${escapeHTML(message)}</textarea>
+        <div class="message-modal-actions">
+          <button class="btn primary" onclick="copyMessageFromModal()">${wasCopied ? '✓ Copied! Copy Again' : 'Copy Message'}</button>
+          <button class="btn" onclick="this.closest('.message-modal-overlay').remove()">Close</button>
+        </div>
+        <p class="message-modal-hint">Paste this message in Instagram DM to @hadisydotcom</p>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  
+  // Store message globally for copy function
+  window.currentMessage = message;
+  
+  // Auto-select text in textarea
+  setTimeout(() => {
+    const textarea = document.getElementById('messageText');
+    if(textarea) {
+      textarea.select();
+      textarea.setSelectionRange(0, 99999); // For mobile devices
+    }
+  }, 100);
+  
+  // Close on overlay click
+  overlay.addEventListener('click', (e) => {
+    if(e.target === overlay) overlay.remove();
+  });
+  
+  // Close on Escape key
+  const closeHandler = (e) => {
+    if(e.key === 'Escape') {
+      overlay.remove();
+      document.removeEventListener('keydown', closeHandler);
+    }
+  };
+  document.addEventListener('keydown', closeHandler);
+}
+
+// Copy message from modal
+function copyMessageFromModal(){
+  const textarea = document.getElementById('messageText');
+  if(textarea) {
+    textarea.select();
+    textarea.setSelectionRange(0, 99999);
+    try {
+      document.execCommand('copy');
+      const btn = event.target;
+      btn.textContent = '✓ Copied!';
+      btn.style.background = 'rgba(76, 175, 80, 0.2)';
+      setTimeout(() => {
+        btn.textContent = 'Copy Message';
+        btn.style.background = '';
+      }, 2000);
+    } catch(e) {
+      // Fallback
+      if(navigator.clipboard) {
+        navigator.clipboard.writeText(window.currentMessage || textarea.value);
+        const btn = event.target;
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => {
+          btn.textContent = 'Copy Message';
+        }, 2000);
+      }
+    }
   }
 }
-window.addEventListener('popstate', handleHash);
-window.addEventListener('hashchange', handleHash);
+
 document.addEventListener('DOMContentLoaded', ()=> {
   const allBtn = document.querySelector('.filters button[data-filter="all"]');
   if(allBtn) setActiveButton(allBtn);
-  handleHash();
 });
 
 /* Helpers */
@@ -1004,26 +1759,6 @@ function escapeHTML(str){ return String(str).replace(/[&<>"']/g, (m)=> ({'&':'&a
 
 /* Prevent dragging images */
 document.addEventListener('dragstart', (e)=>{ if(e.target.tagName === 'IMG') e.preventDefault(); });
-
-/* Accessibility: focus trap when detail open (basic) */
-(function focusTrap(){
-  let lastFocused = null;
-  document.addEventListener('focusin', (e)=>{
-    if(detailPanel.classList.contains('open')) {
-      // when opened, ensure focus stays inside detail panel
-      const panel = detailPanel;
-      if(!panel.contains(e.target)) {
-        e.stopPropagation();
-        panel.querySelector('button, a, [tabindex]')?.focus();
-      }
-    }
-  });
-  // store last focused before opening
-  const origOpen = openProductDetail;
-  window.openProductDetail = function(id, push){ lastFocused = document.activeElement; origOpen(id, push); };
-  const origClose = closeProductDetail;
-  window.closeProductDetail = function(push){ origClose(push); if(lastFocused) lastFocused.focus(); lastFocused = null; };
-})();
 </script>
 </body>
 </html>

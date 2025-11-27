@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>Product - Hadisy</title>
+<meta name="description" content="Hadisy - for your special ones!">
+
+  <!-- Open Graph / Social Media Thumbnail -->
+  <meta property="og:title" content="Product - Hadisy">
+  <meta property="og:description" content="Personalized Gifts Platform">
+  <meta property="og:image" content="https://hadisy.com/HADISY-LOGO-PNG.png">
+  <meta property="og:url" content="https://www.hadisy.com">
+  <meta property="og:type" content="website">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#0f1115;
+    --muted:#9aa4b2;
+    --accent:#c6a34f; /* premium gold */
+    --glass: rgba(255,255,255,0.04);
+    --card-radius:18px;
+    --touch:48px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:
+      radial-gradient(800px 400px at 10% 10%, rgba(198,163,79,0.06), transparent 8%),
+      radial-gradient(700px 400px at 90% 90%, rgba(102,106,255,0.03), transparent 10%),
+      var(--bg);
+    color:#e6eef8;
+    -webkit-font-smoothing:antialiased;
+    padding:20px;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  @media (max-width: 768px) {
+    body { padding: 12px; }
+  }
+  @media (max-width: 480px) {
+    body { padding: 10px; }
+  }
+
+  .wrap{ max-width:1200px; margin:0 auto; position:relative; }
+
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:18px;
+  }
+  @media (max-width: 1024px) {
+    header { gap: 10px; margin-bottom: 16px; }
+  }
+  @media (max-width: 768px) {
+    header { gap: 8px; margin-bottom: 14px; }
+  }
+  @media (max-width: 640px) {
+    header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+  }
+  .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit; }
+  @media (max-width: 1024px) {
+    .brand { gap: 10px; }
+  }
+  @media (max-width: 768px) {
+    .brand { gap: 8px; }
+  }
+  @media (max-width: 640px) {
+    .brand { width: 100%; justify-content: flex-start; gap: 10px; }
+  }
+  .logo-img{
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    padding:0.5px;
+    display:grid;
+    place-items:center;
+    background:transparent;
+    border:3px solid rgba(198,163,79,0.95);
+    box-shadow: 0 8px 22px rgba(2,6,12,0.55), 0 4px 12px rgba(198,163,79,0.06);
+    position:relative;
+    overflow:hidden;
+    flex:0 0 auto;
+    transition: transform 0.3s ease;
+  }
+  @media (max-width: 1024px) {
+    .logo-img {
+      width: 56px;
+      height: 56px;
+      border-width: 2.5px;
+    }
+  }
+  @media (max-width: 768px) {
+    .logo-img {
+      width: 52px;
+      height: 52px;
+      border-width: 2px;
+    }
+  }
+  @media (max-width: 480px) {
+    .logo-img {
+      width: 48px;
+      height: 48px;
+      border-width: 2px;
+    }
+  }
+  @media (max-width: 360px) {
+    .logo-img {
+      width: 44px;
+      height: 44px;
+    }
+  }
+
+  .logo-img img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block;
+    border-radius:50%;
+    -webkit-user-drag:none;
+  }
+
+  h1{ font-family: "Playfair Display", serif; font-size:18px; margin:0; }
+  p.sub{
+    margin:0;
+    color:var(--accent);
+    font-size:13px;
+    font-weight:400;
+  }
+  @media (max-width: 768px) {
+    h1 { font-size: 16px; }
+    p.sub { font-size: 12px; }
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 15px; }
+    p.sub { font-size: 11px; }
+  }
+  @media (max-width: 360px) {
+    h1 { font-size: 14px; }
+    p.sub { font-size: 10px; }
+  }
+
+  .back-btn{
+    background:linear-gradient(90deg,#111317,#151718);
+    border:1px solid rgba(255,255,255,0.04);
+    padding:9px 14px;
+    border-radius:12px;
+    font-weight:700;
+    font-size:13px;
+    cursor:pointer;
+    color:#fff;
+    box-shadow: 0 8px 30px rgba(2,6,12,0.6);
+    height:var(--touch);
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+  @media (max-width: 1024px) {
+    .back-btn {
+      padding: 8px 12px;
+      font-size: 12px;
+      height: 44px;
+    }
+  }
+  @media (max-width: 768px) {
+    .back-btn {
+      padding: 8px 11px;
+      font-size: 12px;
+      height: 42px;
+    }
+  }
+  @media (max-width: 480px) {
+    .back-btn {
+      padding: 8px 10px;
+      font-size: 11px;
+      height: 40px;
+    }
+  }
+
+  /* Product Detail Layout */
+  .product-detail{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:24px;
+    margin-top:20px;
+  }
+  @media (max-width: 980px){
+    .product-detail{
+      grid-template-columns: 1fr;
+      gap:20px;
+    }
+  }
+  @media (max-width: 640px){
+    .product-detail{
+      gap:16px;
+      margin-top:16px;
+    }
+  }
+
+  /* Carousel */
+  .carousel{
+    position:relative;
+    background:transparent;
+    border-radius:12px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    align-items:center;
+    justify-content:center;
+  }
+  .carousel .frame{
+    width:100%;
+    min-height:400px;
+    max-height:70vh;
+    border-radius:12px;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  }
+  @media (max-width: 980px){ .carousel .frame{ min-height:300px; max-height:50vh } }
+  @media (max-width: 640px){ .carousel .frame{ min-height:250px; max-height:40vh } }
+
+  .carousel img{
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+    display:block;
+    user-select:none;
+    -webkit-user-drag:none;
+  }
+
+  .nav-arrows{
+    position:absolute;
+    left:8px;
+    right:8px;
+    top:50%;
+    transform:translateY(-50%);
+    display:flex;
+    justify-content:space-between;
+    pointer-events:none;
+  }
+  .nav-arrows button{
+    pointer-events:auto;
+    background:linear-gradient(180deg, rgba(0,0,0,0.3), rgba(0,0,0,0.5));
+    border:1px solid rgba(255,255,255,0.04);
+    color:#fff;
+    padding:10px 12px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:800;
+    backdrop-filter: blur(6px);
+    font-size:20px;
+    width:44px;
+    height:44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  @media (max-width: 640px){
+    .nav-arrows button{
+      width:38px;
+      height:38px;
+      padding:8px;
+      font-size:18px;
+    }
+  }
+
+  .thumbs{
+    display:flex;
+    gap:8px;
+    align-items:center;
+    overflow:auto;
+    padding-bottom:6px;
+    width:100%;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width: none;
+  }
+  .thumbs::-webkit-scrollbar{ display:none; }
+  .thumbs img{
+    width:72px;
+    height:72px;
+    object-fit:cover;
+    border-radius:10px;
+    cursor:pointer;
+    border:2px solid transparent;
+    flex:0 0 auto;
+    transition: all 0.2s ease;
+  }
+  @media (max-width: 980px){ .thumbs img{ width:62px; height:62px } }
+  @media (max-width: 640px){ .thumbs img{ width:56px; height:56px } }
+  .thumbs img.active{ border-color: rgba(198,163,79,0.9); transform:translateY(-3px); box-shadow: 0 10px 24px rgba(198,163,79,0.06); }
+  .thumbs img:hover{ border-color: rgba(198,163,79,0.5); }
+
+  .detail-meta{
+    color:#e6eef8;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  @media (max-width: 640px){
+    .detail-meta{ gap:12px; }
+  }
+  .detail-meta .category{
+    display:inline-block;
+    padding:6px 10px;
+    border-radius:999px;
+    background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    color:var(--muted);
+    font-weight:800;
+    font-size:13px;
+    border:1px solid rgba(255,255,255,0.02);
+    width:fit-content;
+  }
+  @media (max-width: 640px){
+    .detail-meta .category{
+      font-size:12px;
+      padding:5px 9px;
+    }
+  }
+  .detail-meta .title{
+    font-size:28px;
+    font-weight:800;
+    line-height:1.2;
+    margin:0;
+  }
+  @media (max-width: 1024px){
+    .detail-meta .title{ font-size:24px; }
+  }
+  @media (max-width: 768px){
+    .detail-meta .title{ font-size:22px; }
+  }
+  @media (max-width: 640px){
+    .detail-meta .title{ font-size:20px; }
+  }
+  @media (max-width: 480px){
+    .detail-meta .title{ font-size:18px; }
+  }
+
+  .detail-meta .desc{
+    color:var(--muted);
+    line-height:1.6;
+    font-size:16px;
+    white-space:pre-wrap;
+  }
+  @media (max-width: 1024px){
+    .detail-meta .desc{ font-size:15px; }
+  }
+  @media (max-width: 640px){
+    .detail-meta .desc{ font-size:14px; line-height:1.5; }
+  }
+
+  .detail-meta .actions{
+    display:flex;
+    gap:12px;
+    margin-top:8px;
+    flex-wrap:wrap;
+  }
+  @media (max-width: 640px){
+    .detail-meta .actions{
+      flex-direction:column;
+      gap:10px;
+    }
+  }
+
+  .btn{
+    background:linear-gradient(90deg,#111317,#151718);
+    border:1px solid rgba(255,255,255,0.04);
+    padding:12px 18px;
+    border-radius:12px;
+    font-weight:700;
+    font-size:14px;
+    cursor:pointer;
+    color:#fff;
+    box-shadow: 0 8px 30px rgba(2,6,12,0.6);
+    height:var(--touch);
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+    white-space: nowrap;
+    flex:1 1 auto;
+    min-width:140px;
+  }
+  @media (max-width: 640px){
+    .btn{
+      width:100%;
+      min-width:unset;
+    }
+  }
+  .btn.primary{
+    background:linear-gradient(90deg, rgba(198,163,79,0.14), rgba(198,163,79,0.06));
+    color:var(--accent);
+    border:1px solid rgba(198,163,79,0.12);
+  }
+
+  .loading{
+    text-align:center;
+    padding:40px;
+    color:var(--muted);
+    font-size:16px;
+  }
+  .error{
+    text-align:center;
+    padding:40px;
+    color:#ff6b6b;
+    font-size:16px;
+  }
+  .error a{
+    color:var(--accent);
+    text-decoration:none;
+    margin-top:12px;
+    display:inline-block;
+  }
+
+  /* Notification toast */
+  .notification-toast{
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(198,163,79,0.95);
+    color: #0f1115;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    z-index: 10000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    animation: slideUp 0.3s ease;
+    max-width: 90%;
+    text-align: center;
+  }
+  @keyframes slideUp {
+    from {
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  }
+  @keyframes slideDown {
+    from {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+    }
+  }
+  @media (max-width: 640px) {
+    .notification-toast {
+      font-size: 12px;
+      padding: 10px 16px;
+      bottom: 15px;
+    }
+  }
+
+  /* Message Modal */
+  .message-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 20px;
+    animation: fadeIn 0.2s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .message-modal {
+    background: linear-gradient(180deg, #0b0c0e, #0f1113);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.1);
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    animation: slideUpModal 0.3s ease;
+  }
+  @keyframes slideUpModal {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  .message-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .message-modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .message-modal-close {
+    background: transparent;
+    border: 0;
+    color: var(--muted);
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+  .message-modal-close:hover {
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+  }
+  .message-modal-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .message-textarea {
+    width: 100%;
+    min-height: 200px;
+    padding: 16px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    color: #e6eef8;
+    font-size: 14px;
+    font-family: inherit;
+    line-height: 1.6;
+    resize: vertical;
+    outline: none;
+  }
+  .message-textarea:focus {
+    border-color: var(--accent);
+    background: rgba(255,255,255,0.05);
+  }
+  .message-modal-actions {
+    display: flex;
+    gap: 12px;
+  }
+  .message-modal-actions .btn {
+    flex: 1;
+    min-width: 0;
+  }
+  .message-modal-hint {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 640px) {
+    .message-modal {
+      max-height: 95vh;
+      border-radius: 12px;
+    }
+    .message-modal-header {
+      padding: 16px;
+    }
+    .message-modal-header h3 {
+      font-size: 16px;
+    }
+    .message-modal-body {
+      padding: 16px;
+    }
+    .message-textarea {
+      min-height: 150px;
+      font-size: 13px;
+    }
+    .message-modal-actions {
+      flex-direction: column;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap" id="app">
+    <header>
+      <a href="index.html" class="brand">
+        <div class="logo-img" aria-hidden>
+          <img src="HADISY-LOGO-BW-PNG.png" alt="Hadisy logo">
+        </div>
+        <div>
+          <h1>Hadisy</h1>
+          <p class="sub">for your special ones!</p>
+        </div>
+      </a>
+      <a href="index.html" class="back-btn">← Back to Products</a>
+    </header>
+
+    <main id="productContent">
+      <div class="loading">Loading product...</div>
+    </main>
+  </div>
+
+<script>
+/* ------------------------
+   PRODUCTS DATA (same as index.html)
+   ------------------------ */
+const PRODUCTS = [
+  { id:1, category:'mugs', title:'Custom Printed Coffee Mug', subtitle:'',
+    images:[
+      'products/mg-001-a.jpg',
+      'products/mg-001-b.jpg',
+      'products/mg-001-c.jpg',
+      'products/mg-001-d.jpg'
+    ],
+    description: 'A standard white ceramic coffee mug with a photograph printed directly onto its exterior surface.' },
+
+  { id:2, category:'handcrafts', title:'Handmade Coiled Jute Wall Art with Leaf', subtitle:'',
+    images:[
+      'products/hc-001-a.jpg',
+      'products/hc-001-b.jpg',
+      'products/hc-001-c.jpg',
+      'products/hc-001-d.jpg',
+    ], description:'A handmade, circular piece of decorative wall art created by coiling colored rope or yarn in segments of red, brown, and yellow. It features a central design of green painted leaves or a branch.' },
+
+  { id:3, category:'photo-frames', title:'Wood Grain Rectangular Photo Frame ', subtitle:'',
+    images:[
+      'products/pf-003-a.jpg',
+      'products/pf-003-b.jpg',
+      'products/pf-003-c.jpg',
+      'products/pf-003-d.jpg',
+      'products/pf-003-e.jpg'
+    ],
+    description: 'A classic, simple rectangular photo frame with a light, natural wood grain finish, designed for tabletop display (or wall hanging) of a single portrait-oriented photograph.' },
+
+  { id:4, category:'photo-frames', title:'Round Hanging Picture Frame', subtitle:'',
+    images:[
+      'products/pf-002-a.jpg',
+      'products/pf-002-b.jpg',
+      'products/pf-002-c.jpg',
+      'products/pf-002-d.jpg'
+    ],
+    description: 'A round, wall-hanging photo display made from wooden planks, featuring a printed family image surrounded by a colorful floral border. It hangs from a hook using a braided rope.' },
+
+  { id:5, category:'handcrafts', title:'Circular Geometric Mirror Wall Decor', subtitle:'',
+    images:[
+      'products/hc-002-a.jpg',
+      'products/hc-002-b.jpg',
+      'products/hc-002-c.jpg',
+      'products/hc-002-d.jpg',
+    ], description:'A round, decorative wall hanging featuring a light blue/lavender base with a detailed geometric and patterned design, accented by numerous small, circular mirror pieces. It is displayed as a statement wall accent.' },
+
+  { id:6, category:'photo-frames', title:'Rotating Desk Photo Frame', subtitle:'',
+    images:[
+      'products/pf-001-a.jpg',
+      'products/pf-001-b.jpg',
+      'products/pf-001-c.jpg',
+      'products/pf-001-d.jpg'
+    ],
+    description: 'A stylish desktop photo frame with a rectangular design that pivots on a dark, stable base. It features gold-tone accents in the corners and is designed to display a single portrait-oriented photo.' },
+
+  { id:7, category:'photo-frames', title:'Hanging Swing Photo Frame ', subtitle:'',
+    images:[
+      'products/pf-004-a.jpg',
+      'products/pf-004-b.jpg',
+      'products/pf-004-c.jpg',
+      'products/pf-004-d.jpg'
+    ],
+    description: 'A novelty desk photo frame featuring a large, thick black outer frame mounted on a light wood base. Inside the frame, a smaller picture of a couple is suspended from the top by ropes with floral accents, giving the illusion of them sitting on a miniature swing.' },
+
+  { id:8, category:'photo-frames', title:'Devotional Photo Frame with Candle Base', subtitle:'',
+    images:[
+      'products/pf-005-a.jpg',
+      'products/pf-005-b.jpg',
+      'products/pf-005-c.jpg',
+      'products/pf-005-d.jpg'
+    ],
+    description: 'A Simple, Devotional Photo Frame and a flat base with a dedicated space for a single light candle. It is often used as a small, personal altar or decorative accent.' },
+
+  { id:9, category:'others', title:'Personalized Photo Water Bottle', subtitle:'',
+    images:[
+      'products/oth-001-a.jpg',
+      'products/oth-001-b.jpg',
+      'products/oth-001-c.jpg',
+      'products/oth-001-d.jpg'
+    ],
+    description: 'A white cylindrical water bottle, featuring a custom, full-wrap print of a personal photograph or design.' },
+
+  { id:10, category:'caricatures', title:'Personalized Superman Caricature Standee', subtitle:'',
+    images:[
+      'products/cc-001-a.jpg',
+      'products/cc-001-b.jpg',
+    ],
+    description: 'A custom-made, desktop figure where the face of a child is printed onto the body of the superhero Superman. It is mounted on a small base and is a popular personalized gift item.' },
+];
+
+/* ------------------------
+   Get product ID from URL
+   ------------------------ */
+function getProductId(){
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  return id ? Number(id) : null;
+}
+
+function prettyCategoryLabel(key){
+  return String(key || '').replace(/-/g, ' ').split(' ').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join(' ');
+}
+
+function escapeHTML(str){
+  return String(str).replace(/[&<>"']/g, (m)=> ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+/* ------------------------
+   Get current product URL
+   ------------------------ */
+function getProductUrl(productId){
+  return window.location.origin + window.location.pathname.replace(/\/[^\/]*$/, '/product.html') + '?id=' + productId;
+}
+
+/* ------------------------
+   Render product detail
+   ------------------------ */
+let currentProduct = null;
+let currentIndex = 0;
+
+function renderProduct(product){
+  if(!product){
+    document.getElementById('productContent').innerHTML = `
+      <div class="error">
+        Product not found.<br>
+        <a href="index.html">← Back to Products</a>
+      </div>
+    `;
+    return;
+  }
+
+  currentProduct = product;
+  currentIndex = 0;
+
+  const productUrl = getProductUrl(product.id);
+  
+  document.getElementById('productContent').innerHTML = `
+    <div class="product-detail">
+      <section class="carousel">
+        <div class="frame" id="carouselFrame">
+          <img id="carouselImg" src="${product.images[0]}" alt="${escapeHTML(product.title)}">
+        </div>
+        <div class="nav-arrows">
+          <button id="prevBtn" aria-label="Previous image">‹</button>
+          <button id="nextBtn" aria-label="Next image">›</button>
+        </div>
+        <div class="thumbs" id="thumbs"></div>
+      </section>
+
+      <aside class="detail-meta">
+        <div>
+          <div class="category">${escapeHTML(prettyCategoryLabel(product.category))}</div>
+          <h2 class="title">${escapeHTML(product.title)}</h2>
+        </div>
+        <div class="desc">${escapeHTML(product.description)}</div>
+
+        <div class="actions">
+          <button class="btn primary" id="whBtn">WhatsApp</button>
+          <button class="btn" id="contactBtn">Contact on Instagram</button>
+        </div>
+      </aside>
+    </div>
+  `;
+
+  renderThumbs(product.images);
+  setupEventListeners();
+  updateMetaTags(product, productUrl);
+}
+
+function renderThumbs(images){
+  const thumbs = document.getElementById('thumbs');
+  thumbs.innerHTML = '';
+  images.forEach((src, i) => {
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = `thumb-${i+1}`;
+    img.addEventListener('click', ()=> selectImage(i));
+    if(i === currentIndex) img.classList.add('active');
+    thumbs.appendChild(img);
+  });
+  requestAnimationFrame(()=> {
+    const active = thumbs.querySelector('img.active');
+    if(active) active.scrollIntoView({behavior:'smooth', inline:'center'});
+  });
+}
+
+function selectImage(i){
+  if(!currentProduct) return;
+  currentIndex = i;
+  const carouselImg = document.getElementById('carouselImg');
+  carouselImg.src = currentProduct.images[currentIndex];
+  Array.from(document.getElementById('thumbs').children).forEach((t, idx)=> t.classList.toggle('active', idx === currentIndex));
+}
+
+function prevImage(){
+  if(!currentProduct) return;
+  const len = currentProduct.images.length;
+  currentIndex = (currentIndex - 1 + len) % len;
+  selectImage(currentIndex);
+}
+
+function nextImage(){
+  if(!currentProduct) return;
+  const len = currentProduct.images.length;
+  currentIndex = (currentIndex + 1) % len;
+  selectImage(currentIndex);
+}
+
+/* Swipe support for carousel */
+function setupSwipe(){
+  const frame = document.getElementById('carouselFrame');
+  if(!frame) return;
+  let startX = 0, dist = 0, startTime = 0;
+  frame.addEventListener('touchstart', (e)=>{
+    startX = e.touches[0].clientX;
+    startTime = Date.now();
+  }, {passive:true});
+  frame.addEventListener('touchmove', (e)=>{
+    if(!startX) return;
+    const x = e.touches[0].clientX;
+    dist = x - startX;
+  }, {passive:true});
+  frame.addEventListener('touchend', (e)=>{
+    const elapsed = Date.now() - startTime;
+    if(Math.abs(dist) > 40 && elapsed < 600){
+      if(dist < 0) nextImage(); else prevImage();
+    }
+    startX = 0; dist = 0; startTime = 0;
+  });
+}
+
+function setupEventListeners(){
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const whBtn = document.getElementById('whBtn');
+  const contactBtn = document.getElementById('contactBtn');
+
+  if(prevBtn) prevBtn.addEventListener('click', (e)=>{ e.stopPropagation(); prevImage(); });
+  if(nextBtn) nextBtn.addEventListener('click', (e)=>{ e.stopPropagation(); nextImage(); });
+
+  if(whBtn) whBtn.addEventListener('click', ()=> openWhatsAppWithMessage(currentProduct));
+  if(contactBtn) contactBtn.addEventListener('click', ()=> openInstagramWithMessage(currentProduct));
+
+  setupSwipe();
+}
+
+/* ------------------------
+   Contact actions with product URL
+   ------------------------ */
+const PHONE = '919995165265';
+
+function openWhatsAppWithMessage(product){
+  const productUrl = getProductUrl(product.id);
+  const message = `Hi Hadisy 👋\n\nI'm interested in: *${product.title}*\n\nProduct Link: ${productUrl}\n\nCould you share details about availability and customization?`;
+  const text = encodeURIComponent(message);
+  const url = `https://wa.me/${PHONE}?text=${text}`;
+  window.open(url, '_blank');
+}
+
+function openInstagramWithMessage(product){
+  const productUrl = getProductUrl(product.id);
+  const message = `Hi Hadisy 👋\n\nI'm interested in: ${product.title}\n\nProduct Link: ${productUrl}\n\nCould you share details about availability and customization?`;
+  
+  // Instagram doesn't support pre-filled messages via deep links
+  // So we'll copy the message to clipboard and open Instagram
+  // Then show the message in a modal so users can copy it if clipboard fails
+  
+  // Try to copy to clipboard first
+  const copyToClipboard = async () => {
+    try {
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        await navigator.clipboard.writeText(message);
+        return true;
+      } else {
+        // Fallback for older browsers
+        const textArea = document.createElement('textarea');
+        textArea.value = message;
+        textArea.style.position = 'fixed';
+        textArea.style.opacity = '0';
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+          document.execCommand('copy');
+          document.body.removeChild(textArea);
+          return true;
+        } catch(e) {
+          document.body.removeChild(textArea);
+          return false;
+        }
+      }
+    } catch(e) {
+      return false;
+    }
+  };
+  
+  // Copy message and show notification
+  copyToClipboard().then((copied) => {
+    // Open Instagram
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    if(isMobile){
+      // Try to open Instagram app first
+      window.location.href = 'instagram://user?username=hadisydotcom';
+      // Fallback to web after delay
+      setTimeout(() => {
+        window.open('https://www.instagram.com/hadisydotcom/', '_blank');
+      }, 1000);
+    } else {
+      window.open('https://www.instagram.com/hadisydotcom/', '_blank');
+    }
+    
+    // Show message modal with the text
+    showMessageModal(message, copied);
+  });
+}
+
+// Helper function to show notification
+function showNotification(text){
+  // Create a simple toast notification
+  const notification = document.createElement('div');
+  notification.className = 'notification-toast';
+  notification.textContent = text;
+  document.body.appendChild(notification);
+  
+  setTimeout(() => {
+    notification.style.animation = 'slideDown 0.3s ease';
+    setTimeout(() => notification.remove(), 300);
+  }, 3000);
+}
+
+// Show message modal with copy functionality
+function showMessageModal(message, wasCopied){
+  // Create modal overlay
+  const overlay = document.createElement('div');
+  overlay.className = 'message-modal-overlay';
+  overlay.innerHTML = `
+    <div class="message-modal">
+      <div class="message-modal-header">
+        <h3>Your Message (Ready to Paste)</h3>
+        <button class="message-modal-close" onclick="this.closest('.message-modal-overlay').remove()">×</button>
+      </div>
+      <div class="message-modal-body">
+        <textarea readonly class="message-textarea" id="messageText">${escapeHTML(message)}</textarea>
+        <div class="message-modal-actions">
+          <button class="btn primary" onclick="copyMessageFromModal()">${wasCopied ? '✓ Copied! Copy Again' : 'Copy Message'}</button>
+          <button class="btn" onclick="this.closest('.message-modal-overlay').remove()">Close</button>
+        </div>
+        <p class="message-modal-hint">Paste this message in Instagram DM to @hadisydotcom</p>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  
+  // Store message globally for copy function
+  window.currentMessage = message;
+  
+  // Auto-select text in textarea
+  setTimeout(() => {
+    const textarea = document.getElementById('messageText');
+    if(textarea) {
+      textarea.select();
+      textarea.setSelectionRange(0, 99999); // For mobile devices
+    }
+  }, 100);
+  
+  // Close on overlay click
+  overlay.addEventListener('click', (e) => {
+    if(e.target === overlay) overlay.remove();
+  });
+  
+  // Close on Escape key
+  const closeHandler = (e) => {
+    if(e.key === 'Escape') {
+      overlay.remove();
+      document.removeEventListener('keydown', closeHandler);
+    }
+  };
+  document.addEventListener('keydown', closeHandler);
+}
+
+// Copy message from modal
+function copyMessageFromModal(){
+  const textarea = document.getElementById('messageText');
+  if(textarea) {
+    textarea.select();
+    textarea.setSelectionRange(0, 99999);
+    try {
+      document.execCommand('copy');
+      const btn = event.target;
+      btn.textContent = '✓ Copied!';
+      btn.style.background = 'rgba(76, 175, 80, 0.2)';
+      setTimeout(() => {
+        btn.textContent = 'Copy Message';
+        btn.style.background = '';
+      }, 2000);
+    } catch(e) {
+      // Fallback
+      if(navigator.clipboard) {
+        navigator.clipboard.writeText(window.currentMessage || textarea.value);
+        const btn = event.target;
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => {
+          btn.textContent = 'Copy Message';
+        }, 2000);
+      }
+    }
+  }
+}
+
+function updateMetaTags(product, productUrl){
+  // Update page title
+  document.title = `${product.title} - Hadisy`;
+  
+  // Update Open Graph tags
+  const ogTitle = document.querySelector('meta[property="og:title"]');
+  const ogDescription = document.querySelector('meta[property="og:description"]');
+  const ogImage = document.querySelector('meta[property="og:image"]');
+  const ogUrl = document.querySelector('meta[property="og:url"]');
+  
+  if(ogTitle) ogTitle.setAttribute('content', `${product.title} - Hadisy`);
+  if(ogDescription) ogDescription.setAttribute('content', product.description);
+  if(ogImage && product.images[0]) ogImage.setAttribute('content', window.location.origin + '/' + product.images[0]);
+  if(ogUrl) ogUrl.setAttribute('content', productUrl);
+}
+
+/* ------------------------
+   Initialize
+   ------------------------ */
+document.addEventListener('DOMContentLoaded', ()=>{
+  const productId = getProductId();
+  if(!productId){
+    document.getElementById('productContent').innerHTML = `
+      <div class="error">
+        Invalid product ID.<br>
+        <a href="index.html">← Back to Products</a>
+      </div>
+    `;
+    return;
+  }
+
+  const product = PRODUCTS.find(p => p.id === productId);
+  renderProduct(product);
+});
+
+/* Prevent dragging images */
+document.addEventListener('dragstart', (e)=>{ if(e.target.tagName === 'IMG') e.preventDefault(); });
+</script>
+</body>
+</html>
+
